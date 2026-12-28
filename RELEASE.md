@@ -1,11 +1,5 @@
-# Afterglow 2.1.22
+# Afterglow 2.1.23
 
-- In Edit record, click an empty calendar date to add a viewing. Click a marked date to remove it. Choose Save to apply the changes or Cancel to discard them.
-- Viewing numbers update in chronological order. Use the list below the calendar to jump between viewings.
-- Removing the last date keeps the film in your library. You can add a date again from the same calendar.
+- Refined the viewing calendar hint with smaller, muted, left-aligned text and balanced spacing above the viewing list.
 
-## 中文
-
-- 在「编辑记录 → 观影日期」中，点击空白日期添加一次观影，点击已标记的日期移除该次观影。可连续点选，最后点击「保存记录」生效，取消可放弃修改。
-- 初看和后续刷次按日期自动重新排序，点击下方刷次可跳转到对应日期。
-- 删除最后一次观影日期后，影片仍在片库中，可随时重新补录日期。
+- 优化观影日历提示文字，缩小字号、降低对比度、改为左对齐，并调整与刷次列表的留白。
