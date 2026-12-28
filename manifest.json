@@ -1,0 +1,9 @@
+{
+  "id": "afterglow-cinema",
+  "name": "Afterglow",
+  "version": "1.0.10",
+  "minAppVersion": "1.8.0",
+  "description": "Keep a film diary, track rewatches on a calendar and design movie tickets from your favorite frames.",
+  "author": "Alex",
+  "isDesktopOnly": true
+}
