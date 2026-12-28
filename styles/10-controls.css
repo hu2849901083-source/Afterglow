@@ -1,0 +1,316 @@
+/* Afterglow · projection room controls */
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) {
+  --brass:#e1c28e;
+  --fine:#dfc18e26;
+  --surface:#13191a;
+  box-sizing:border-box;
+  display:flex; flex-direction:column; gap:0;
+  width:min(536px,94vw); max-width:94vw; min-width:0;
+  margin:auto; inset:0; height:fit-content; min-height:0; max-height:min(90vh,800px); outline:0; padding:0; overflow:hidden;
+  border:1px solid #d8b98238; border-radius:16px;
+  background:radial-gradient(ellipse at 6% 0,#574a343a,transparent 55%),linear-gradient(145deg,#242a2b,#191e20 80%);
+  color:#f6eedf; font:14px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif;
+  box-shadow:0 20px 76px #0009,inset 0 1px #ffffff0c;
+  container-type:inline-size;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) h2 {
+  display:flex; align-items:center; gap:11px; flex:none; margin:0; padding:20px 24px 17px;
+  font:600 21px/1.4 'STZhongsong','SimSun',serif;
+  color:#f4e6cc; border:0; border-bottom:1px solid var(--fine); letter-spacing:.04em;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) h2::before {display:none;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .glyph {width:16px;height:16px; margin:0; flex:none;color:var(--brass);}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) h2 .glyph {width:22px;height:22px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) [hidden] {display:none!important;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody {
+  min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  padding:20px 24px 17px; display:flex; flex-direction:column; gap:14px;
+}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody > * {flex-shrink:0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBlock,:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSounds {
+  padding:15px 16px; background:#0c131648; border:1px solid #f6dcaf1c;
+  border-radius:11px; margin:0; display:grid; grid-template-columns:minmax(0,1fr); gap:9px;
+}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefHeading,:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume {
+  display:flex;align-items:center;gap:9px; min-height:23px; line-height:1.35;
+}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefHeading strong,:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefCaption strong {
+  font:500 14px/1.5 'Microsoft YaHei UI',sans-serif; color:#f5ebd8;
+}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefHeading :is(.prefSwitch,.prefCount) {margin-left:auto!important;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) small {display:block; margin:0; font:12px/1.6 'Microsoft YaHei UI',sans-serif; color:#aab2ae; letter-spacing:0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefFoot {
+  flex:none; display:grid;gap:8px;padding:14px 24px 18px;border-top:1px solid var(--fine); background:#171d1fd6;
+}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefMessage {color:#e7cb9a;font-size:12px;overflow-wrap:anywhere;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefMessage:empty {display:none;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions {display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) button {
+  box-sizing:border-box;min-width:0; height:32px; padding:0 11px; margin:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  color:#dfd6c5; background:#ffffff08; box-shadow:none;border:1px solid #f2d49d1a;border-radius:7px;
+  font:13px/1.4 'Microsoft YaHei UI',sans-serif;white-space:nowrap;cursor:pointer;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) button:disabled {opacity:.38;cursor:default;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) button.gold {
+  margin-inline-start:auto; height:36px; padding:0 18px; border-radius:8px;
+  background:linear-gradient(115deg,#f1d6a5,#d1ab72); border:1px solid #f7d59f;
+  box-shadow:inset 0 1px #ffffff38,0 2px 6px #0002;
+  font-weight:600; color:#2c2214;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) :is(input.posterPath,textarea.sheetPaste) {
+  width:100%;min-width:0;box-sizing:border-box;margin:0;border-radius:7px;
+  padding:9px 11px; font:13px/1.55 'Segoe UI','Microsoft YaHei UI',sans-serif;cursor:text;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input.posterPath {height:37px;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input.prefSwitch {
+  appearance:none!important;position:relative;display:block;flex:none;box-sizing:border-box;
+  width:32px!important;min-width:32px;max-width:32px;height:18px!important;min-height:18px;margin:0;padding:0;border-radius:10px;
+  background:#101619!important;border:1px solid #777d7555!important;cursor:pointer;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input.prefSwitch:checked {background:#907747!important;border-color:#dfbd8177!important;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input.prefSwitch::before {
+  content:''!important;position:absolute;inset:2px auto auto 2px;width:12px;height:12px;display:block;transform:none;
+  background:#aab2ad;border-radius:50%;mask:none!important;box-shadow:0 1px 2px #0004;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input.prefSwitch:checked::before {left:16px;background:#feebbf;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input.prefSwitch::after {display:none!important;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) :is(button,input,textarea):focus-visible {outline:2px solid #e1c28e!important;outline-offset:2px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume {gap:14px;font-size:12px;color:#d4c9b2;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume output {min-width:39px;text-align:right;color:var(--brass);font-variant-numeric:tabular-nums;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input[type=range] {
+  flex:1 1 auto;appearance:none;min-width:30px;width:100%;height:24px;cursor:pointer;
+  background:transparent!important; border:0!important; padding:0;margin:0;
+}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) input[type=range]::-webkit-slider-runnable-track {height:4px;background:linear-gradient(to right,#e1c18a var(--level),#484b47 var(--level));border-radius:4px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) input[type=range]::-webkit-slider-thumb {
+  appearance:none; width:13px;height:13px;background:#f5dfb9;margin-top:-4.5px;border:1px solid #a18b63;border-radius:50%;box-shadow:0 2px 4px #0006;
+}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSounds {padding:0 14px;gap:0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine {display:grid;grid-template-columns:32px minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:10px 0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine + .prefSoundLine {border-top:1px solid #efd6a418;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine button {padding:0 8px;height:28px;font-size:12px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefCaption small {font-size:11px;line-height:1.45;letter-spacing:.04em;color:#b2aba0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefListen .glyph {width:12px;height:12px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefRepair {color:#e5c38b;border-color:#c5aa783b;background:#d2b7800e;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .posterMeter {width:100%;height:5px;accent-color:var(--brass);margin:3px 0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .importColumns {display:grid;grid-template-columns:1.1fr 1fr 1.45fr .65fr 1.1fr;gap:5px;margin:3px 0 0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .importColumns span {background:#c9ab7714;text-align:center;white-space:nowrap;border-radius:4px;font-size:12px;line-height:2;color:#dbc497;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) textarea.sheetPaste {resize:vertical;min-height:85px;height:96px;max-height:32vh;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) button.prefFile {width:100%;justify-content:flex-start;border:1px dashed #cfb37d61;border-radius:8px;background:#dab48208;padding:14px;height:52px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) button.prefFile span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefTotals {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefTotals > div {display:flex;align-items:center;justify-content:center;gap:7px;background:#ddc6930c;border:1px solid #ddc69326;padding:9px 0;border-radius:7px;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefTotals b {color:#edcc94;font:600 20px Georgia,serif;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) details {max-height:125px;overflow-y:auto;font-size:12px;color:#bcb8ac;margin:9px 0 0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) details summary {color:#e2c58f;cursor:pointer;}
+@container (max-width:430px) {
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody {padding:14px;gap:10px;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefFoot {padding:12px 14px;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) h2 {padding:15px 14px;font-size:18px;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBlock {padding:11px;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine {gap:5px;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions button {font-size:12px;padding-inline:8px;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions button.gold {margin-left:auto;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .importColumns span {font-size:11px;}
+}
+
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions button:not(.gold) {background:#ffffff07;color:#e0d7c6;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions .prefRepair:not(.gold) {border-color:#dfb77642;color:var(--brass);}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine .prefListen:not(.gold) {color:#e6c995;background:#e3c38612;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine button:last-child {border:0;background:transparent;color:#bbb5ae;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine button:disabled {opacity:.35;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) button:enabled:hover {background-color:#e1c28e1a;filter:brightness(1.09);}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions .gold:hover {background:linear-gradient(120deg,#f4dcb3,#d6b47e);}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) button.prefFile {height:54px; border:1px dashed #d7bb8677; justify-content:flex-start; padding-inline:14px;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBlock small,:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody > small {color:#afb4ad;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBlock small.prefCount {margin-left:auto;color:#e6ca99;font-variant-numeric:tabular-nums;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume input[type=range] { background:transparent!important; }
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) input.prefSwitch:disabled {opacity:.55;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody .prefPreview {padding:0;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBlock .prefHeading {justify-content:flex-start;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody :is(small,span,div,strong) {overflow-wrap:anywhere;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody small.prefHint {text-align:center; font-size:11px; }
+@container (max-width:360px) {
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions {display:grid;grid-template-columns:1fr auto;gap:6px;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions button.prefRepair {grid-row:1;grid-column:1/-1;justify-self:stretch;}
+  :is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions button.gold {grid-column:2;}
+}
+
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume span {white-space:nowrap;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume output {margin:0;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume input[type=range] {min-width:0;max-width:100%;width:0;flex:1 1 0;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) :is(.prefMessage,.prefHeading,.prefActions,.prefCaption) {white-space:normal;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefCount {margin-left:auto;color:#eac893;}
+:is(.ag.ag dialog.projectionPrefs,.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume {margin-top:4px;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefMessage {font-weight:400;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefHeading > strong {margin:0;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefHeading .glyph {margin-right:0;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody .prefCaption {display:grid;gap:1px;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine button {font-weight:400;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefFoot .prefActions button.gold {height:36px;border-radius:8px;justify-self:end;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefBody .prefFile span {min-width:0;}
+@container (max-width:430px) {
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSounds {padding-inline:9px;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine {grid-template-columns:32px minmax(0,1fr) auto auto auto;gap:5px;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine button {font-size:12px;padding:0 6px;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefCaption strong {font-size:13px;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefVolume {gap:8px;}
+}
+@container (max-width:340px) {
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine {grid-template-columns:32px minmax(0,1fr) auto auto;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine button:first-of-type {grid-row:2;grid-column:2;justify-self:start;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine .prefListen {grid-row:1;grid-column:3;}
+  :is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefSoundLine button:last-of-type {grid-row:1;grid-column:4;}
+}
+
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .transferMenu {display:grid;gap:10px;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) button.transferChoice {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;
+  text-align:left;white-space:normal;height:auto;padding:15px 12px;
+  border-radius:10px;background:linear-gradient(110deg,#e2ba7910,#10171962);
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) button.transferChoice:is(:hover,:focus-visible) {
+  background:#d4ad701a;border-color:#d4ad7080;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .transferChoice > .glyph {
+  width:36px;height:36px;padding:8px;box-sizing:border-box;background:#e2ba7914;border-radius:9px;
+}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .transferChoice strong {display:block;color:#fae9cc;font-size:15px;margin-bottom:3px;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .transferArrow {display:flex;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .backupCount {font-size:24px;color:var(--brass);}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .backupName {font:13px/1.5 monospace;color:#dfd6c5;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .importColumns small {font-size:clamp(10px,2.6vw,12px);padding-bottom:3px;}
+:is(.ag.ag dialog.projectionPrefs[open],.afterglowAudioSettings section.inlineSound.projectionPrefs) .prefActions .transferBack {margin-right:auto;}
+
+.ag.ag dialog.linkLauncher .launchList {display:grid;gap:12px;}
+.ag.ag dialog.linkLauncher .launchCard {padding:16px;border:1px solid #dfbb7b38;border-radius:12px;background:linear-gradient(125deg,#d6b27912,#10181b80);}
+.ag.ag dialog.linkLauncher .launchHeading {display:flex;align-items:center;gap:10px;color:#f2dbb4;}
+.ag.ag dialog.linkLauncher .launchAddress {margin:7px 0 14px;overflow-wrap:anywhere;}
+.ag.ag dialog.linkLauncher .launchActions {display:flex;gap:8px;flex-wrap:wrap;}
+.ag.ag dialog.linkLauncher .launchActions button {height:36px;border-radius:8px;}
+.ag.ag dialog.linkLauncher .launchActions .glyph {padding:4px;width:25px;height:25px;border:1px solid #d4b27655;border-radius:5px;box-sizing:border-box;}
+.ag.ag dialog.linkLauncher .launchInside {background:#d0ad7520;border-color:#d0ad7555;}
+
+.ag.ag dialog.websiteEditor .websiteDrafts {display:grid;gap:14px;}
+.ag.ag dialog.websiteEditor .websiteDraft {position:relative;display:grid;gap:12px;padding:20px 16px 16px;border:1px solid #ddba7d40;border-radius:12px;background:linear-gradient(135deg,#ddb67912,#11191b);}
+.ag.ag dialog.websiteEditor .websiteDraft:before {content:'';position:absolute;top:0;left:18px;right:18px;height:4px;background:repeating-linear-gradient(90deg,#c5aa7870 0 7px,transparent 7px 13px);}
+.ag.ag dialog.websiteEditor .websiteDraftHead {display:flex;align-items:center;gap:9px;}
+.ag.ag dialog.websiteEditor .websiteDraftHead button {margin-left:auto;color:#dfad98;background:#ac6c5310;}
+.ag.ag dialog.websiteEditor .websiteDraft label {display:grid;gap:5px;font-size:12px;}
+.ag.ag dialog.websiteEditor .websiteDraft input {width:100%;min-width:0;box-sizing:border-box;height:38px;border-radius:7px;background:#0f171a;border:1px solid #d5b37b33;padding:0 11px;color:#f2e7d3;font-size:14px;}
+.ag.ag dialog.linkLauncher .launchCard {position:relative;padding-top:21px;}
+.ag.ag dialog.linkLauncher .launchCard:before {content:'';position:absolute;left:16px;right:16px;top:0;height:4px;background:repeating-linear-gradient(90deg,#c5aa7870 0 7px,transparent 7px 13px);}
+.ag.ag dialog.linkLauncher .launchHeading strong {overflow-wrap:anywhere;}
+
+/* Film title leads the compact screening launcher. */
+.ag.ag dialog.linkLauncher[open] {width:min(620px,calc(100vw - 28px));}
+.ag.ag dialog.linkLauncher[open] > h2 {font:500 13px/1.5 'Microsoft YaHei UI',sans-serif;padding:16px 22px 0;border:0;letter-spacing:.12em;color:#cbb68e;}
+.ag.ag dialog.linkLauncher[open] > h2 .glyph {width:16px;height:16px;}
+.ag.ag dialog.linkLauncher[open] .prefBody {padding:12px 22px 18px;gap:18px;}
+.ag.ag dialog.linkLauncher[open] .launchFeature {padding:4px 0 20px;border-bottom:1px solid #d9b47835;}
+.ag.ag dialog.linkLauncher[open] .launchTitleRow {display:flex;align-items:center;gap:18px;}
+.ag.ag dialog.linkLauncher[open] .launchFilmTitle {margin:0;flex:1;min-width:0;font:600 clamp(28px,5vw,40px)/1.35 'STZhongsong','SimSun',serif;letter-spacing:.045em;color:#fae6bf;text-shadow:0 2px 20px #d2aa6030;overflow-wrap:anywhere;}
+.ag.ag dialog.linkLauncher[open] button.launchCopy {flex:none;width:auto;height:31px;font-size:12px;background:#dcc0890b;border-color:#d6b87c30;}
+.ag.ag dialog.linkLauncher[open] .launchList {gap:10px;}
+.ag.ag dialog.linkLauncher[open] .launchCard {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 14px 14px;border-radius:10px;}
+.ag.ag dialog.linkLauncher[open] .launchInformation {min-width:0;}
+.ag.ag dialog.linkLauncher[open] .launchHeading {gap:8px;}
+.ag.ag dialog.linkLauncher[open] .launchHeading strong {font-size:14px;}
+.ag.ag dialog.linkLauncher[open] .launchAddress {margin:5px 0 0;font-size:11px;line-height:1.5;color:#a5aaa3;}
+.ag.ag dialog.linkLauncher[open] .launchActions {gap:7px;flex-wrap:nowrap;}
+.ag.ag dialog.linkLauncher[open] .launchActions button {height:34px;padding:0 9px;font-size:12px;gap:6px;}
+.ag.ag dialog.linkLauncher[open] .prefFoot {padding:12px 22px 15px;}
+@container (max-width:450px) {
+ .ag.ag dialog.linkLauncher[open] .launchCard {grid-template-columns:minmax(0,1fr);gap:11px;}
+ .ag.ag dialog.linkLauncher[open] .launchActions {display:grid;grid-template-columns:1fr 1fr;}
+ .ag.ag dialog.linkLauncher[open] .launchTitleRow {flex-wrap:wrap;gap:10px;}
+ .ag.ag dialog.linkLauncher[open] .launchFilmTitle {flex-basis:100%;}
+}
+
+/* Inline controls in Obsidian's plugin preferences. */
+.afterglowAudioSettings section.inlineSound.projectionPrefs {
+  width:100%; max-width:100%; max-height:none; margin:20px 0 0;
+  container-type:inline-size; box-shadow:none;
+}
+.afterglowAudioSettings .inlineSound .prefBody {overflow:visible;min-width:0;}
+.afterglowAudioSettings .inlineSound .prefHeading {display:flex;align-items:center;}
+.afterglowAudioSettings .inlineSound .prefSoundLine button {min-height:30px;}
+.afterglowAudioSettings .inlineSound input[type=file][hidden] {display:none!important;}
+.afterglowAudioSettings .inlineSound .glyph {
+  display:inline-block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+@container (max-width:440px) {
+  .afterglowAudioSettings section.inlineSound.projectionPrefs .prefSounds {padding-inline:10px;}
+  .afterglowAudioSettings section.inlineSound.projectionPrefs .prefSoundLine {grid-template-columns:32px 1fr auto auto;gap:6px;}
+  .afterglowAudioSettings section.inlineSound.projectionPrefs .prefCaption {grid-column:2/-1;}
+  .afterglowAudioSettings section.inlineSound.projectionPrefs .prefSoundLine button:nth-of-type(n) {grid-row:2;grid-column:auto;justify-self:stretch;}
+  .afterglowAudioSettings section.inlineSound.projectionPrefs .prefSoundLine button:first-of-type {grid-column:1/3;}
+}
+
+/* Keep the scrollbar gutter stable so content does not shift during a fade. */
+@property --ag-bar-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+:is(.ag.ag, .afterglowPreferences),
+:is(.ag.ag, .afterglowPreferences) * {
+  scrollbar-color:var(--ag-bar-color) transparent !important;
+}
+:is(.ag.ag,.afterglowPreferences):is(.agScrolling,.agFading),
+:is(.ag.ag,.afterglowPreferences) :is(.agScrolling,.agFading) {
+  transition:--ag-bar-color 420ms ease-out;
+}
+:is(.ag.ag,.afterglowPreferences).agScrolling,
+:is(.ag.ag,.afterglowPreferences) .agScrolling {
+  --ag-bar-color:rgba(206,177,126,.68);
+  transition-duration:0s;
+}
+.ag.ag.ag .rail .dates, .ag.ag.ag dialog.sheet .formbody {scrollbar-width:thin;}
+.ag.ag.ag dialog.sheet .formbody::-webkit-scrollbar {display:block;}
+.ag.ag .spool .track {
+  opacity:0;
+  transition:opacity 420ms ease-out;
+}
+.ag.ag .spool .track:is(.agScrolling,:has(.scrub:active),:has(.scrub:focus-visible)) {
+  opacity:1;
+  transition-duration:60ms;
+}
+
+/* The missing-poster card keeps the same anchor as a loaded poster. */
+.ag.ag .portraitMode .heroPortrait.unprinted {position:absolute;}
+.ag.ag .counts .medallion svg.ticket {overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+
+.ag.ag svg.glyph.ticket {mask:none;-webkit-mask:none;background:none;backdrop-filter:none;border:0;box-shadow:none;border-radius:0;margin-left:0;}
+
+.ag.ag .heroPortrait .posterTiltFace > .letterpress {position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border-radius:inherit;}
+.ag.ag .sheet .lookupStatus {grid-column:2;color:#dec18d;font:12px/1.6 'Microsoft YaHei UI',sans-serif;margin-top:6px;}
+.ag.ag .sheet .lookupStatus[hidden] {display:none;}
+.ag.ag .sheet .lookupGraphic[aria-busy=true] {cursor:progress;}
+.ag.ag .sheet .lookupGraphic[aria-busy=true] .glyph {visibility:hidden;}
+.ag.ag .sheet .lookupGraphic[aria-busy=true]::after {content:'';position:absolute;width:15px;height:15px;border:2px solid #d9b77944;border-top-color:#f0d29f;border-radius:50%;animation:agLookupSpin .85s linear infinite;}
+@keyframes agLookupSpin {to{transform:rotate(360deg);}}
+
+/* Account input shares the synchronization button row. */
+.ag.ag .archive .dbPanel .dbIntro,
+.ag.ag .archive .dbPanel .dbIntro.accountOpen {grid-template-columns:minmax(0,1fr) minmax(208px,390px);}
+.ag.ag .dbPanel .dbIntro .dbTools {width:100%;grid-template-columns:minmax(0,1fr) 42px 156px;grid-template-rows:42px 30px;gap:10px;}
+.ag.ag .dbPanel .dbIntro .dbTools input {grid-row:1;grid-column:1;height:34px;min-width:0;padding:0 12px;}
+.ag.ag .dbPanel .dbIntro .dbTools button.dbAccount {grid-row:1;grid-column:2;}
+.ag.ag .dbPanel .dbIntro .dbTools button.gold {grid-row:1;grid-column:3;}
+.ag.ag .dbPanel .dbIntro .dbTools .dbHelp,
+.ag.ag .dbPanel .dbIntro .dbTools .dbHelp:empty,
+.ag.ag .dbPanel .dbIntro .dbTools .dbHelp:not(:empty) {grid-row:2;grid-column:1/-1;}
+@container(max-width:760px) {
+ .ag.ag .archive .dbPanel .dbIntro,
+ .ag.ag .archive .dbPanel .dbIntro.accountOpen {grid-template-columns:minmax(0,1fr);}
+ .ag.ag .dbPanel .dbIntro .dbTools {grid-template-columns:minmax(0,1fr) 42px minmax(100px,140px);}
+}
+
+.ag.ag .dbPanel .dbIntro .dbTools {position:relative;align-self:center;grid-template-rows:42px;}
+.ag.ag .dbPanel .dbIntro .dbTools .dbHelp,
+.ag.ag .dbPanel .dbIntro .dbTools .dbHelp:empty,
+.ag.ag .dbPanel .dbIntro .dbTools .dbHelp:not(:empty) {position:absolute;top:100%;left:0;margin-top:10px;grid-row:auto;}
+.afterglowPreferences .afterglowDialogHost {height:0;min-height:0;overflow:visible;padding:0;margin:0;background:none;}
+

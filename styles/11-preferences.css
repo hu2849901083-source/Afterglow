@@ -1,0 +1,112 @@
+/* Obsidian preferences */
+.afterglowPreferences {
+  scrollbar-gutter:stable;
+  overflow-anchor:none;
+  container-type:inline-size;
+}
+.afterglowPreferences .agPrefsBrand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:4px 0 14px;
+  font-size:var(--font-ui-large,18px);
+  color:var(--text-normal);
+}
+.afterglowPreferences .agPrefsBrand .glyph {
+  width:24px;
+  height:24px;
+  stroke:var(--interactive-accent);
+  stroke-width:1.6;
+  fill:none;
+  stroke-linecap:round;
+}
+.afterglowPreferences .agPrefsBrand small {
+  margin-left:auto;
+  font-size:var(--font-ui-smaller,12px);
+  color:var(--text-muted);
+}
+.afterglowPreferences .agPrefsTabs {
+  display:grid;
+  grid-template-columns:1.45fr 1fr 1.25fr 1.25fr .65fr;
+  gap:5px;
+  padding-bottom:1px;
+  border-bottom:1px solid var(--background-modifier-border);
+  margin-bottom:18px;
+}
+.afterglowPreferences .agPrefsTabs button {
+  background:transparent;
+  color:var(--text-muted);
+  box-shadow:none;
+  border:0;
+  border-radius:0;
+  padding:0 4px;
+  height:38px;
+  font-weight:500;
+  font-size:var(--font-ui-small,13px);
+  white-space:nowrap;
+}
+.afterglowPreferences .agPrefsTabs button:hover {color:var(--text-normal);background:var(--background-modifier-hover);}
+.afterglowPreferences .agPrefsTabs button[aria-pressed=true] {
+  color:var(--text-normal);
+  box-shadow:0 2px var(--interactive-accent);
+  font-weight:600;
+}
+.afterglowPreferences .agPrefsPage[hidden] {display:none!important;}
+.afterglowPreferences .agPrefsGroup {
+  margin:0 0 18px;
+  border:1px solid var(--background-modifier-border);
+  border-radius:var(--radius-l,12px);
+  overflow:hidden;
+}
+.afterglowPreferences .agPrefsGroup > h3 {
+  margin:0;
+  padding:14px 16px;
+  font:600 var(--font-ui-medium,14px)/1.4 var(--font-interface);
+  color:var(--text-normal);
+  border-bottom:1px solid var(--background-modifier-border);
+}
+.afterglowPreferences .agPrefsGroup .setting-item {
+  padding:15px 0;
+  margin:0 16px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  gap:12px;
+  align-items:center;
+}
+.afterglowPreferences .agPrefsGroup .setting-item ~ .setting-item {
+  border-top:1px solid var(--background-modifier-border);
+}
+.afterglowPreferences .agPrefsGroup .setting-item-info {min-width:0;margin:0;}
+.afterglowPreferences .agPrefsGroup .setting-item-description {line-height:1.55;margin-top:4px;}
+.afterglowPreferences .agPrefsGroup .setting-item-control {gap:8px;flex-wrap:wrap;}
+.afterglowPreferences .agPrefsGroup [role=status]:empty {display:none;}
+.afterglowPreferences .agPrefsGroup [role=status]:not(:empty) {padding:10px 16px;color:var(--text-accent);}
+.afterglowPreferences .agProviderStatus {
+  padding:4px 10px;
+  color:var(--text-accent);
+  background:var(--background-modifier-hover);
+  border-radius:20px;
+  font-size:var(--font-ui-smaller,12px);
+  white-space:nowrap;
+}
+.afterglowPreferences .agPrefsGuide {
+  border-top:1px solid var(--background-modifier-border);
+  margin:0 16px;
+  padding:12px 0;
+  color:var(--text-muted);
+  font-size:var(--font-ui-small,13px);
+}
+.afterglowPreferences .agPrefsGuide summary {cursor:pointer;color:var(--text-accent);}
+.afterglowPreferences .agPrefsGuide ul {margin:10px 0 0;padding-inline-start:1.5em;line-height:1.7;}
+@container (max-width:480px) {
+  .afterglowPreferences .agPrefsTabs {display:grid;grid-template-columns:1fr 1fr;gap:4px;border:0;}
+  .afterglowPreferences .agPrefsTabs button {border-radius:var(--radius-s,5px);height:34px;padding:0 4px;}
+  .afterglowPreferences .agPrefsTabs button[aria-pressed=true] {background:var(--interactive-accent);color:var(--text-on-accent);box-shadow:none;}
+  .afterglowPreferences .agPrefsGroup .setting-item {flex-wrap:wrap;margin:0 12px;gap:8px;}
+  .afterglowPreferences .agPrefsGroup .setting-item-info {flex:1 1 140px;}
+  .afterglowPreferences .agPrefsGroup .setting-item-control {flex:0 1 auto;max-width:100%;}
+  .afterglowPreferences .agPrefsGroup .setting-item-control button {padding-inline:9px;}
+}
+

@@ -1,0 +1,195 @@
+/* Douban screening ledger */
+.ag .archive .dbPanel .dbIntro {
+  isolation:isolate;
+  background:radial-gradient(ellipse at 63% 5%,#587b5f47,transparent 65%),linear-gradient(107deg,#15382e,#203d33 50%,#102d25);
+  border:1px solid #77977c66;
+  outline:0;
+  box-shadow:0 6px 14px #0002;
+  border-radius:11px;
+  padding:26px 30px 19px;
+  gap:21px;
+}
+.ag .dbPanel .dbIntro:after { content:none; }
+.ag .dbPanel .dbIntro:before {
+  content:'';
+  position:absolute;
+  inset:0 15px auto;
+  height:5px;
+  background:repeating-linear-gradient(90deg,#d8d2ad40 0 8px,transparent 8px 16px);
+  pointer-events:none;
+}
+.ag .dbIntro .dbReel {
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  right:37%;
+  top:9px;
+  width:152px;
+  aspect-ratio:1;
+  border:2px solid;
+  border-radius:50%;
+  color:#e1d8af;
+  opacity:.15;
+  transform:rotate(-13deg);
+  box-shadow:inset 0 0 0 4px #173d32,inset 0 0 0 5px currentColor,inset 0 0 0 9px #173d32,inset 0 0 0 10px currentColor;
+  background:
+    radial-gradient(circle at center,transparent 4%,currentColor 4.5% 7%,transparent 8% 13%,currentColor 14% 14.6%,transparent 15%),
+    radial-gradient(circle at 50% 23%,currentColor 12%,transparent 12.6%),
+    radial-gradient(circle at 76% 42%,currentColor 12%,transparent 12.6%),
+    radial-gradient(circle at 66% 72%,currentColor 12%,transparent 12.6%),
+    radial-gradient(circle at 34% 72%,currentColor 12%,transparent 12.6%),
+    radial-gradient(circle at 24% 42%,currentColor 12%,transparent 12.6%);
+}
+.ag .dbReel:after {
+  content:'';
+  position:absolute;
+  left:58%;
+  bottom:-1px;
+  width:140px;
+  height:1px;
+  background:currentColor;
+}
+.ag .dbIntro .dbHeading { gap:15px; min-width:0; }
+.ag .archive .dbIntro .dbHeading h2 { color:#f5edda; font-size:29px; }
+.ag .archive .dbIntro .dbHeading small { color:#cebe93; }
+.ag .archive .dbIntro .dbHeading p,.ag .archive .dbIntro .dbHelp { color:#d5e2d6; }
+.ag .dbIntro .dbHelp { border-color:#e7deba36; line-height:1.65; padding-top:12px; }
+.ag .dbIntro .dbHeading a.dbSeal {
+  background:#237449;
+  color:#f2eed3;
+  text-decoration:none;
+  text-shadow:none;
+  cursor:pointer;
+  flex:none;
+  border-radius:9px;
+  box-shadow:inset 0 0 0 3px #237449,inset 0 0 0 4px #bdd4ac;
+  transition:transform .24s,background-color .2s;
+}
+.ag .dbIntro .dbHeading a.dbSeal:hover { transform:rotate(0deg) scale(1.06); background:#2a8756; color:#fff; }
+.ag .dbSeal:focus-visible { outline:2px solid #ffdea2; outline-offset:4px; }
+.ag .dbPanel .dbTools input { background:#0e261fc4; color:#f1ebdf; border:1px solid #afc0a366; }
+.ag .dbPanel .dbTools input::placeholder { color:#bfccbd; }
+.ag.ag .dbIntro .dbTools button.gold { background:#bfdbac; color:#163424; }
+.ag.ag .dbIntro .dbTools button:not(.gold) { background:#ffffff24; color:#fff; }
+.ag .archive .dbStats button { background:#383a32; color:#f3ebd8; border-radius:6px; }
+.ag .archive .dbStats button:hover { background:#45493e; }
+.ag .archive .dbStats button span { color:inherit; }
+.ag .archive .dbStats button b { color:#bcd9a4; }
+
+.ag .dbPanel .dbBatch span { color:#ded3bd; }
+.ag.ag .dbPanel .dbBatch .gold { background:#bdd4ad; color:#162f20; }
+.ag.ag .dbPanel .dbBatch .gold:disabled { background:#736c5c; color:#faf5e7; opacity:1; }
+.ag .dbPanel .dbTabs input::placeholder { color:#5b4f39; }
+.ag .dbPanel .dbTabs input { color:#27231c; }
+
+/* A print in a 35 mm carrier and a tear-off status tab. */
+.ag .dbPanel .dbResults { gap:13px; }
+.ag .archive .dbPanel .dbRow {
+  --stock:#d1c4a6;
+  --mark:#285638;
+  --cut:83px;
+  position:relative;
+  padding:0 0 0 11px;
+  min-height:96px;
+  gap:3px;
+  background:linear-gradient(115deg,#fff2,transparent 60%),var(--stock);
+  border:0;
+  border-radius:6px;
+  mask:radial-gradient(circle at var(--cut) 0,transparent 4px,#000 4.8px) intersect,
+       radial-gradient(circle at var(--cut) 100%,transparent 4px,#000 4.8px);
+  transition:transform .22s ease-out,background-color .22s;
+}
+.ag .dbPanel .dbRow[data-match=review] { --stock:#c8b799; --mark:#7b4328; }
+.ag .dbPanel .dbRow[data-match=linked] { --stock:#a6bfab; --mark:#1e4730; }
+.ag .dbRow .dbQuestion { display:grid; place-items:center; color:var(--mark); flex:none; }
+.ag .dbRow .dbQuestion .glyph { width:15px; height:15px; }
+.ag .dbPanel .dbRow input[type=checkbox] { margin:0; accent-color:#24563b; width:16px; height:16px; }
+.ag.ag .dbPanel .dbRow .dbOpen {
+  gap:12px;
+  padding:9px 0 9px 5px;
+  align-self:stretch;
+  color:#27251c;
+  background:transparent;
+  border-radius:0;
+}
+.ag .dbOpen .dbCover {
+  position:relative;
+  width:44px;
+  height:77px;
+  border:0;
+  border-radius:2px;
+  padding:7px 0;
+  background:#24231d;
+  transition:transform .28s ease-out;
+}
+.ag .dbOpen .dbCover :is(img,.letterpress) {
+  position:absolute; inset:7px 0; width:100%; height:calc(100% - 14px);
+  object-fit:cover; border-radius:0;
+}
+.ag .dbCover:after {
+  content:'';
+  position:absolute;
+  inset:2px 3px;
+  background:repeating-linear-gradient(90deg,#d1c6ab 0 4px,transparent 4px 7px) 0 0/100% 3px no-repeat,
+             repeating-linear-gradient(90deg,#d1c6ab 0 4px,transparent 4px 7px) 0 100%/100% 3px no-repeat;
+  pointer-events:none;
+}
+.ag .dbRow .dbBody { display:grid; padding-left:4px; gap:3px; overflow:hidden; grid-template-columns:minmax(0,1fr); }
+.ag .dbRow .dbBody strong { font-size:14px; color:#25231d; font-weight:650; line-height:1.5; }
+.ag .dbRow .dbBody em { font:12px/1.5 'Segoe UI',sans-serif; color:#504737; display:flex; gap:6px; flex-wrap:wrap; }
+.ag .dbRow .dbStars { color:#804418; letter-spacing:1px; }
+.ag .dbRow .dbBody p { margin:0; color:#443f34; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ag .archive .dbPanel .dbRow .dbBadge {
+  align-self:stretch; display:grid; align-content:center; justify-items:center; gap:5px;
+  color:var(--mark); font-weight:bold; border:0;
+  border-left:1px solid #45392432;
+  border-radius:0;
+  background:#3625140b;
+  width:60px;
+  padding:0;
+}
+.ag .dbBadge:before {
+  content:'';
+  height:14px;
+  width:32px;
+  background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 6px,currentColor 6px 7px,transparent 7px 9px);
+  opacity:.7;
+}
+.ag .archive .dbPanel .dbRow:has(input:checked) { background-color:#a3baa0; }
+.ag .dbPanel .dbRow:focus-within { outline-offset:-3px; }
+.ag .dbPanel .dbRow .dbOpen:focus-visible { outline-color:#173d30 !important; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .ag .dbPanel .dbRow:is(:hover,:focus-within) { transform:translateY(-3px); }
+
+  .ag .dbPanel .dbRow:is(:hover,:focus-within) .dbCover { transform:rotate(-4deg) scale(1.06); }
+  .ag .dbPanel .dbRow:is(:hover,:focus-within) .dbBadge { background:#ffffff29; }
+  .ag .dbPanel .dbRow:is(:hover,:focus-within) .dbBadge:before { animation:agScan .48s ease-out; }
+}
+@keyframes agScan { from { background-position:-18px 0; opacity:.2 } to { background-position:0 0; opacity:.7 } }
+@keyframes agProject { from { background-position:170% 0 } to { background-position:-90% 0 } }
+@container(max-width:1050px) {
+  .ag .dbIntro .dbReel { right:7%; opacity:.085; }
+  .ag .dbReel:after { display:none; }
+}
+@container(max-width:650px) {
+  .ag .archive .dbPanel .dbIntro { padding:20px 15px 14px; gap:14px; grid-template-columns:minmax(0,1fr); }
+  .ag .dbTools input { flex:1; width:120px; }
+  .ag .dbHeading .dbSeal { width:46px; height:46px; font-size:26px; }
+  .ag .archive .dbIntro .dbHeading h2 { font-size:23px; }
+  .ag .dbIntro .dbHeading { gap:6px; }
+  .ag .dbPanel .dbStats { grid-template-columns:repeat(2,1fr); gap:7px; }
+  .ag .archive .dbPanel .dbRow { --cut:72px; padding-left:7px; }
+  .ag .dbPanel .dbRow .dbOpen { gap:8px; }
+  .ag .dbRow .dbOpen .dbCover { display:block; width:36px; height:67px; }
+  .ag .archive .dbPanel .dbRow .dbBadge { width:49px; }
+  .ag dialog.stub .face { padding:48px 18px 20px; gap:14px; }
+  .ag dialog.stub .passinfo { padding:0; }
+  .ag dialog.stub .passinfo h2 { font-size:23px; }
+  .ag dialog.stub .passcover { width:30%; }
+  .ag dialog.stub .passbody { padding:16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ag .dbIntro .dbHeading a.dbSeal:hover { transform:rotate(-7deg); }
+  .ag .dbPanel :is(.dbRow,.dbCover,.dbSeal) { transition:none; }
+}
+

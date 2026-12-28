@@ -1,0 +1,8 @@
+
+.ag dialog.firstWelcome {box-sizing:border-box;width:min(480px,calc(100vw - 48px));padding:34px;border:1px solid #d4b68066;border-radius:14px;background:radial-gradient(ellipse at top left,#66503755,transparent 75%),#202725;color:#eaddc5;box-shadow:0 24px 90px #0008;}
+.ag dialog.firstWelcome::backdrop {background:#080c10b8;backdrop-filter:blur(7px);}
+.ag dialog.firstWelcome h2 {font-family:var(--font-text);font-size:23px;line-height:1.6;color:#ead1a4;margin:0 0 20px;}
+.ag dialog.firstWelcome p {font-size:14px;line-height:1.9;color:#c2b69f;}
+.ag dialog.firstWelcome .welcomePrompt {color:#eee2cd;}
+.ag .welcomeActions {display:flex;justify-content:flex-end;gap:12px;margin-top:28px;flex-wrap:wrap;}
+.ag .welcomeActions button {border-radius:7px;padding:9px 16px;}

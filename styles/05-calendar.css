@@ -1,0 +1,574 @@
+/* Projection calendar. The layout follows the usable width inside an Obsidian leaf. */
+.ag .filmCalendar {
+  --fcGold: #eac18a;
+  --fcDim: #b0b6b6;
+  --fcRule: #ffffff17;
+  container: program / inline-size;
+  min-width: 0;
+  position: relative;
+  color: #f0ece4;
+  background: radial-gradient(ellipse at 22% 0%, #35434b52, transparent 60%), #14181c;
+  border: 1px solid #d9cbaa2e;
+  padding: 24px clamp(10px, 1.65cqw, 30px) 22px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+.ag .filmCalendar:before,
+.ag .filmCalendar:after {
+  position: absolute;
+  content: '';
+  left: 15px;
+  right: 15px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #d1b88b42 0 8px, transparent 8px 18px);
+  pointer-events: none;
+}
+.ag .filmCalendar:before {
+  top: 7px;
+}
+.ag .filmCalendar:after {
+  bottom: 7px;
+}
+.ag .fcHead,
+.ag .fcControls,
+.ag .fcStats,
+.ag .fcTab,
+.ag .fcEntry,
+.ag .fcFilm {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ag .fcHead {
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 3px 0 18px;
+}
+.ag .fcControls {
+  gap: 5px;
+}
+.ag .fcControls input.fcMonth,
+.ag .fcHead .fcJump,
+.ag .fcHead .fcNow {
+  background: #ffffff0b;
+  color: #f6eedd;
+  color-scheme: dark;
+  border: 1px solid #ffffff19;
+  border-radius: 6px;
+  padding: 0 10px;
+  margin: 0;
+  height: 35px;
+  cursor: pointer;
+  min-width: 0;
+  box-shadow: none;
+}
+.ag .fcControls input.fcMonth {
+  font:
+    600 16px/1.4 Georgia,
+    'Microsoft YaHei UI',
+    sans-serif;
+  width: 157px;
+}
+.ag .fcHead .fcJump {
+  appearance: auto;
+  font-size: 13px;
+  max-width: 100%;
+}
+.ag .fcHead select option {
+  color: #f5ede0;
+  background: #202325;
+}
+.ag .fcHead .orb {
+  width: 33px;
+  height: 35px;
+  color: #e6dcca;
+}
+.ag .fcStats {
+  margin-left: auto;
+  gap: 7px;
+  color: var(--fcDim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ag .fcStats .glyph {
+  color: var(--fcGold);
+  width: 21px;
+  height: 21px;
+}
+.ag .fcStats b {
+  font:
+    600 22px/1 Georgia,
+    serif;
+  color: #f0dbb6;
+}
+.ag .fcStats b + b,
+.ag .fcStats span + b {
+  margin-left: 9px;
+}
+.ag .fcLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(238px, 24cqw, 310px);
+  gap: clamp(14px, 1.5cqw, 24px);
+  align-items: start;
+}
+.ag .fcGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  min-width: 0;
+  border-radius: 7px;
+  background: #3a3e40;
+  border: 1px solid #3a3e40;
+  overflow: hidden;
+}
+.ag .fcWeek {
+  padding: 10px 0;
+  text-align: center;
+  background: #111519;
+  color: #c3c6c4;
+  font:
+    600 13px/1.4 'Microsoft YaHei UI',
+    sans-serif;
+}
+.ag .fcWeek:nth-child(7n + 1),
+.ag .fcWeek:nth-child(7n) {
+  color: var(--fcGold);
+}
+.ag .fcBlank {
+  background: repeating-linear-gradient(135deg, #ffffff04 0 1px, transparent 1px 6px), #191d21;
+}
+.ag .fcCell {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  height: clamp(94px, 8.4cqw, 139px);
+  background: #20252a;
+  transition: background 0.2s;
+}
+.ag .fcCell:nth-child(7n + 1),
+.ag .fcCell:nth-child(7n) {
+  background: #24292c;
+}
+.ag .fcCell.future {
+  background: #191e22;
+}
+.ag .fcCell:has(.fcPrints) {
+  background: linear-gradient(#343738, #272b2e);
+}
+.ag .fcGrid .fcCell.picked {
+  background: #453a2d;
+  box-shadow: inset 0 3px var(--fcGold);
+}
+.ag .fcGrid .fcCell:hover {
+  background-color: #32393e;
+}
+.ag.ag .fcCell button.fcDate {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: #d9dbd9;
+}
+.ag .fcDate .fcNum {
+  font:
+    600 16px/1.2 Georgia,
+    serif;
+  margin: 7px 0 0 9px;
+  font-variant-numeric: tabular-nums;
+}
+.ag .future .fcNum {
+  color: #878e94;
+}
+.ag .picked .fcNum,
+.ag .fcCell:has(.fcPrints) .fcNum {
+  color: #ffdc9e;
+}
+.ag .fcToday .fcNum:after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #edb77c;
+  margin: 0 0 2px 3px;
+}
+.ag .fcDate .fcCount {
+  font:
+    600 11px/1.5 'Microsoft YaHei UI',
+    sans-serif;
+  margin: 7px 6px 0 0;
+  color: #f4d298;
+}
+.ag .fcPrints {
+  position: absolute;
+  inset: 29px 4px 6px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.ag.ag .fcPrints .fcPrint,
+.ag .fcThumb {
+  background: #171a1c;
+  border-radius: 3px;
+  aspect-ratio: 2/3;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  width: auto;
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.ag .fcPrints .fcPrint:only-child {
+  max-width: 78%;
+}
+.ag .fcPrints .fcPrint :is(img, .letterpress),
+.ag .fcThumb :is(img, .letterpress) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  position: absolute;
+  inset: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.ag :is(.fcPrint, .fcThumb) .letterpress i {
+  display: none;
+}
+.ag :is(.fcPrint, .fcThumb) .letterpress b {
+  font-size: 17px;
+}
+.ag .fcPrints button.fcPrint,
+.ag .fcEntry .fcFilm {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.ag .fcGrid .fcCell.fcOver {
+  background: #54685d;
+  outline: 2px solid #c1e2ce;
+  outline-offset: -3px;
+}
+.ag .fcDragging .fcCell * {
+  cursor: grabbing;
+}
+.ag .filmCalendar .fcMoving {
+  opacity: 0.36;
+}
+.agFilmGhost {
+  position: fixed;
+  transform: translate(-50%, -110%) rotate(-3deg);
+  z-index: 10000;
+  pointer-events: none;
+  max-width: 180px;
+  padding: 8px 16px;
+  color: #241a0d;
+  background: #ebce9e;
+  border-radius: 4px;
+  font:
+    600 13px/1.5 'Microsoft YaHei UI',
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 7px 18px #0007;
+}
+.ag .fcLog {
+  min-width: 0;
+  position: relative;
+  padding: 18px;
+  background: linear-gradient(130deg, #36363466, transparent 60%), #222628;
+  border: 1px solid #dec7a32e;
+  border-radius: 8px;
+  box-shadow: inset 0 3px #ccaa77;
+}
+.ag .fcTab {
+  gap: 7px;
+  color: var(--fcGold);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.ag .fcTab span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #d7c5a7;
+}
+.ag .fcLog h3 {
+  margin: 12px 0 16px;
+  color: #fff4de;
+  font:
+    600 26px/1.2 Georgia,
+    serif;
+  letter-spacing: 1px;
+}
+.ag .fcEntry {
+  border-top: 1px solid var(--fcRule);
+  gap: 4px;
+  padding: 11px 0;
+}
+.ag.ag .fcEntry button.fcFilm {
+  flex: 1;
+  text-align: left;
+  height: auto;
+  background: transparent;
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  color: #fff4dc;
+  justify-content: flex-start;
+}
+.ag .fcFilm .fcThumb {
+  flex-shrink: 0;
+  width: 46px;
+  height: 69px;
+}
+.ag .fcLine {
+  min-width: 0;
+  display: grid;
+  white-space: normal;
+  gap: 7px;
+}
+.ag .fcLine strong {
+  overflow-wrap: anywhere;
+}
+.ag .fcGrid .fcBlank {
+  background-color: #191e22;
+}
+.ag .fcGrid .fcCell:not(.picked):has(.fcPrints) {
+  background: linear-gradient(160deg, #30373c, #262c2f);
+}
+.ag .fcDragging .fcGrid .fcCell.fcOver {
+  background: #475e53;
+}
+.ag .fcHead .fcControls input.fcMonth,
+.ag .fcLog h3,
+.ag .fcDate .fcNum {
+  font-family: Georgia, 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+.ag .fcLog .fcFilm,
+.ag .fcPrint {
+  -webkit-user-drag: none;
+}
+.ag .fcPrints button.fcPrint img {
+  -webkit-user-drag: none;
+}
+.ag .fcGrid .fcCell .fcDate:focus-visible {
+  outline: 2px solid var(--fcGold) !important;
+}
+.ag .filmCalendar .fcPrint:focus-visible {
+  outline: 2px solid var(--fcGold) !important;
+  outline-offset: -2px;
+}
+.ag .fcHead .fcJump:hover,
+.ag .fcHead .fcNow:hover {
+  background: #ffffff19;
+}
+.ag .fcLine strong {
+  color: #f2ede3;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ag .fcLine small {
+  font-size: 12px;
+  color: #d9bc8b;
+}
+.ag .fcEntry button.orb {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: #dccaa9;
+}
+.ag .fcLog .fcTip {
+  color: #bbc0be;
+  font-size: 12px;
+  line-height: 1.7;
+  border-top: 1px solid var(--fcRule);
+  padding-top: 12px;
+  margin: 0;
+}
+.ag .fcLog :is(.fcMissing, .fcRecent) {
+  padding: 8px 0;
+  color: #edca96;
+  font-size: 12px;
+  background: transparent;
+  margin-top: 6px;
+  white-space: normal;
+  height: auto;
+  border: 0;
+}
+.ag .agtoast.fcUndo {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  pointer-events: auto;
+  padding: 8px 14px;
+}
+.ag .agtoast .fcUndoBtn {
+  background: #e5c68f;
+  color: #2c251c;
+  padding: 4px 10px;
+}
+.ag dialog.fcPicker input {
+  width: 100%;
+  margin: 0 0 15px;
+  background: #ebe1cd;
+  color: #35291e;
+  color-scheme: light;
+}
+.ag .filmCalendar button:focus-visible {
+  outline: 2px solid #f9d090 !important;
+  outline-offset: -3px;
+}
+@container program (max-width:815px) {
+  .ag .fcLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ag .fcShows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    column-gap: 18px;
+  }
+  .ag .fcCell {
+    height: clamp(79px, 14cqw, 103px);
+  }
+  .ag .fcHead {
+    gap: 8px;
+  }
+  .ag .fcStats {
+    font-size: 12px;
+  }
+}
+@container program (max-width:575px) {
+  .ag .fcHead {
+    gap: 9px;
+    padding-bottom: 12px;
+  }
+  .ag .fcControls {
+    flex: auto;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .ag .fcHead .fcNow {
+    margin-left: auto;
+  }
+  .ag .fcControls input.fcMonth {
+    width: 140px;
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .ag .fcHead .fcJump {
+    order: 3;
+    font-size: 12px;
+    padding: 0 3px;
+    width: 115px;
+  }
+  .ag .fcHead .fcStats {
+    order: 4;
+    gap: 4px;
+  }
+  .ag .fcStats b {
+    font-size: 17px;
+  }
+  .ag .fcStats .glyph {
+    display: none;
+  }
+  .ag .fcCell {
+    height: clamp(62px, 16cqw, 85px);
+  }
+  .ag .fcDate .fcNum {
+    font-size: 13px;
+    margin: 5px 0 0 4px;
+  }
+  .ag .fcDate .fcCount {
+    font-size: 10px;
+    margin: 4px 3px 0 0;
+  }
+  .ag .fcPrints {
+    inset: 24px 3px 4px;
+  }
+  .ag .fcPrints button.fcPrint:nth-child(2) {
+    display: none;
+  }
+  .ag .fcWeek {
+    padding: 6px 0;
+  }
+  .ag .fcLog {
+    padding: 15px;
+  }
+}
+@container program (max-width:385px) {
+  .ag .fcDate .fcCount {
+    font-size: 0;
+  }
+  .ag .fcDate .fcCount:before {
+    content: attr(data-total);
+    font: 600 10px/1.25 Georgia;
+    background: #e6c994;
+    color: #302311;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  .ag .fcToday .fcNum:after {
+    display: none;
+  }
+  .ag .fcToday .fcNum {
+    text-decoration: underline;
+  }
+  .ag .fcHead .fcNow {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .ag .fcControls {
+    gap: 3px;
+  }
+  .ag .fcControls input.fcMonth {
+    width: min(127px, 100%);
+  }
+  .ag .fcControls button.orb {
+    width: 26px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ag .fcPrints .fcPrint:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.14);
+  }
+  .ag .fcFilm:hover strong {
+    color: #ffdba0;
+  }
+  .ag .fcGrid .landed .fcPrints,
+  .ag .fcShows {
+    animation: agScreenIn 0.3s ease-out;
+  }
+  .ag .fcCell.fcOver {
+    transition: background-color 0.1s;
+  }
+}
+@keyframes agScreenIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag .filmCalendar :is(button, .fcCell) {
+    transition: none;
+  }
+}
+

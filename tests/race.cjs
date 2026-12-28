@@ -1,0 +1,47 @@
+const fs = require('fs'), vm = require('vm'), assert = require('assert'), crypto = require('crypto');
+let now = 1000000;
+const store = new Map(), stats = new Map(), trash = [];
+const write = (p, v) => { store.set(p, v); stats.set(p, { mtime: now, size: Buffer.byteLength(v) }); };
+const vault = { adapter: { exists: async (p) => store.has(p), read: async (p) => { if (!store.has(p))
+            throw Error('missing'); return store.get(p); }, readBinary: async (p) => { if (!store.has(p))
+            throw Error('missing'); return store.get(p); }, stat: async (p) => stats.get(p), list: async (p) => ({ files: [...store.keys()].filter(k => k.startsWith(p + '/')) }) }, getName: () => 'test', createFolder: async (p) => write(p, ''), createBinary: async (p, b) => write(p, Buffer.from(b)), create: async (p, s) => write(p, s), getAbstractFileByPath: p => store.has(p) ? { path: p } : null, process: async (f, fn) => write(f.path, fn(store.get(f.path))), getFiles: () => [...store.keys()].filter(k => k.includes('.') && !k.endsWith('.jpg')).map(path => ({ path })), read: async (f) => store.get(f.path), trash: async (f, system) => { assert(system); trash.push(f.path); store.delete(f.path); stats.delete(f.path); } };
+const ctx = { require, Buffer, Map, Set, JSON, Date: { now: () => now }, console, setTimeout: () => ({ unref() { } }), clearTimeout() { }, localStorage: { getItem: () => null, setItem: () => { } } };
+vm.createContext(ctx);
+const src = fs.readFileSync(__dirname + '/../src/vault/library.js', 'utf8');
+ctx.module = {};
+ctx.require = name => name === './upgrade' ? require('../src/vault/upgrade') : require(name);
+vm.runInContext(src, ctx);
+ctx.open = ctx.module.exports.vaultLibrary;
+const plugin = { app: { vault, metadataCache: { resolvedLinks: {} } }, loadData: async () => null, manifest: { dir: 'none' } };
+const image = n => 'data:image/jpeg;base64,' + Buffer.alloc(1024, n).toString('base64');
+const name = n => crypto.createHash('sha256').update(Buffer.alloc(1024, n)).digest('hex') + '.jpg';
+(async () => {
+    let close;
+    plugin.register = f => close = f;
+    const s = await ctx.open(plugin), path = 'Afterglow/数据/片库.json', media = 'Afterglow/资源/' + name(1);
+    let data = { rows: [{ id: 1, poster: image(1) }] };
+    const p = s.library.write(data);
+    data.rows.length = 0;
+    await p;
+    assert.equal(JSON.parse(store.get(path)).rows.length, 1);
+    await s.shelf.write({ items: [] });
+    await assert.rejects(s.library.write({ items: [] }));
+    write(media, Buffer.from('bad'));
+    await assert.rejects(s.library.write({ rows: [{ poster: image(1) }] }));
+    write(media, Buffer.alloc(1024, 1));
+    const other = await ctx.open(plugin);
+    await s.library.write({ rows: [] });
+    await assert.rejects(other.library.write({ rows: [{ id: 2 }] }));
+    now += 700000;
+    write('a.md', 'hello');
+    vault.read = async (f) => { store.delete('a.md'); write('b.md', media); return 'hello'; };
+    assert((await s.collectResources()).skipped);
+    assert(store.has(media));
+    close();
+    await assert.rejects(s.collectResources());
+    assert(store.has(media));
+    const { posterChanged: changed } = require('../src/cinema/poster-settings').createPosterSettings({});
+    assert(changed('https://img/a/p123.jpg', 'https://img/b/p234.jpg'));
+    assert(!changed('https://img/a/p123.jpg', 'https://img2/b/p123.webp?x'));
+    console.log('PASS snapshots, schema, corruption after open, concurrent editors, note replacement, unload, poster identity');
+})().catch(e => { console.error(e); process.exitCode = 1; });

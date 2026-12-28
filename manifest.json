@@ -1,9 +1,9 @@
 {
   "id": "afterglow-cinema",
   "name": "Afterglow",
-  "version": "1.0.10",
+  "version": "2.1.18",
   "minAppVersion": "1.8.0",
-  "description": "Keep a film diary, track rewatches on a calendar and design movie tickets from your favorite frames.",
+  "description": "Keep a film diary with posters, viewing notes and a rewatch calendar. Import Douban history and turn favorite frames into movie tickets.",
   "author": "Alex",
   "isDesktopOnly": true
 }

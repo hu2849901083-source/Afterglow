@@ -1,0 +1,10 @@
+.ag.ag .hallShelf .cards.hallCards, .ag.ag .fixedPage .pageScroll {
+  scroll-behavior:auto;
+  scroll-snap-type:none;
+}
+.ag.ag .hallShelf .cards.hallCards.holding,
+.ag.ag .hallShelf .cards.hallCards.holding button,
+.ag.ag .fixedPage .pageScroll.holding {
+  cursor:grabbing;
+  user-select:none;
+}

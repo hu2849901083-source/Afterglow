@@ -1,0 +1,7 @@
+
+.afterglowPreferences .agDemoPreviewEntry {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;margin-bottom:16px;border-radius:12px;background:#28302b;color:#e5d3b3;}
+.afterglowPreferences .agDemoPreviewButton {border:1px solid #bca27466;background:#d2b47e;color:#202821;border-radius:8px;padding:8px 16px;}
+.afterglowPreferences dialog.demoPreview {width:min(1200px,94vw);max-width:94vw;height:88vh;max-height:90vh;padding:0;border:1px solid #bca27455;border-radius:14px;background:#171b1c;color:#e9decb;overflow:hidden;}
+.afterglowPreferences dialog.demoPreview::backdrop {background:#000a;backdrop-filter:blur(6px);}
+.demoPreviewBar {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:#242b28;}
+.demoPreviewRoot {height:calc(100% - 60px);overflow:auto;container-type:inline-size;}

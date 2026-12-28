@@ -1,0 +1,100 @@
+/* Dark projection-room panels, keeping the gold stub strip untouched. */
+.ag.ag dialog:not(.stub) {
+  background:radial-gradient(ellipse at 6% 0%,#ffffff07,transparent 60%),#202426;
+  color:#f0eade;
+  border-color:#d1bd942e;
+  border-radius:12px;
+  color-scheme:dark;
+}
+.ag.ag dialog:not(.stub) :is(p,label,small,summary,strong,.fxline,.routeEntry,.dbDiff,.frameHint,blockquote) { color:#e1ded4; }
+.ag.ag dialog:not(.stub) h2 { color:#f6ecd9; border-bottom:1px solid #d7bd8a55; padding-bottom:17px; }
+.ag.ag dialog:not(.stub) h2:before { content:''; display:inline-block; width:21px; height:14px; margin-right:11px; background:repeating-linear-gradient(90deg,#c8ad7d 0 3px,transparent 3px 6px) 0 0/100% 3px no-repeat,repeating-linear-gradient(90deg,#c8ad7d 0 3px,transparent 3px 6px) 0 100%/100% 3px no-repeat; border-inline:2px solid #c8ad7d; }
+.ag.ag dialog:not(.stub) :is(input,textarea,select) { background:#10171b !important; color:#f1e9d9 !important; border-color:#e5d4b22a !important; color-scheme:dark; box-shadow:none; }
+.ag.ag dialog:not(.stub) :is(input,textarea)::placeholder { color:#aeb3b5 !important; }
+.ag.ag dialog:not(.stub) button:not(.gold,.favor,.chip) { color:#ebe6dc; background-color:#ffffff10; }
+.ag.ag dialog:not(.stub) button.gold { color:#2b2114; background:#e1c18f; }
+.ag.ag dialog:not(.stub) button:enabled:hover { filter:brightness(1.16); }
+.ag.ag dialog:not(.stub) .ops { background:#181d20 !important; border-color:#d7bd8a33; }
+.ag.ag dialog.sheet .formbody { color:#e8e4da; background:radial-gradient(ellipse at 30% 0%,#3a3c3d40,transparent),#202426; }
+.ag.ag dialog.sheet .formbody :is(label,label>span,.tagProp>span,summary,.journal) { color:#d3c6ad !important; }
+.ag.ag dialog.sheet .formbody .pageTitle input { color:#fff0d5 !important; background:transparent !important; }
+.ag.ag dialog.sheet .formbody .journal textarea { background:repeating-linear-gradient(transparent 0 30px,#d8bd8322 30px 31px),#161d21 !important; color:#f0e8d7 !important; }
+.ag.ag dialog.sheet .formbody .formpic { background:#161b1f; color:#d8c59e; }
+.ag.ag dialog .formpic span { color:#d8c59e; }
+.ag.ag dialog .stars button { color:#d6bb85; background:transparent !important; }
+.ag.ag dialog .favor[aria-pressed=true] { background:#863c36; color:#ffecd3; }
+.ag.ag dialog .compare,.ag.ag dialog.compare blockquote { color:#e5dfd0; background:#ffffff08; }
+.ag.ag dialog :is(.fxline,.routeEntry) { border-color:#ffffff16; }
+.ag.ag dialog input[type=range] { background:transparent !important; accent-color:#dfc193; }
+.ag.ag dialog .tagpanel { background:#272e31; color:#f1e9d8; }
+.ag.ag .archive .dbPanel .dbRow[data-match=new] { --stock:#354b43; --mark:#c1d9be; }
+.ag.ag .archive .dbPanel .dbRow[data-match=review] { --stock:#514435; --mark:#edc292; }
+.ag.ag .archive .dbPanel .dbRow[data-match=linked] { --stock:#274c48; --mark:#b6dfd5; }
+.ag.ag .archive .dbPanel .dbRow { background:linear-gradient(115deg,#ffffff08,transparent 65%),var(--stock); }
+.ag.ag .dbRow .dbBody strong { color:#f3ebd9; }
+.ag.ag .dbRow .dbBody :is(em,p) { color:#d2d4cc; }
+.ag.ag .dbRow .dbStars { color:#e8bb7b; }
+.ag.ag .dbRow .dbQuestion,.ag.ag .archive .dbPanel .dbRow .dbBadge { color:var(--mark); }
+.ag.ag .archive .dbPanel .dbRow .dbBadge { border-left-color:#eadfc02c; background:#00000012; }
+.ag.ag .archive .dbPanel .dbRow:has(input:checked) { background:#436b55; }
+.ag .fcTip:empty { display:none; }
+.ag select,.ag input[type=month] { cursor:pointer; }
+.agPicker[popover] {
+  position:fixed; inset:auto; margin:0; padding:8px;
+  max-height:min(380px,70vh); overflow:auto; box-sizing:border-box;
+  color:#f2eadb; background:linear-gradient(140deg,#66707644,transparent 60%),#151d24de;
+  backdrop-filter:blur(28px) saturate(125%); -webkit-backdrop-filter:blur(28px) saturate(125%);
+  border:1px solid #d1dbdd45; border-radius:11px; box-shadow:0 16px 50px #0007;
+  font:13px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif; color-scheme:dark;
+}
+.agPicker::backdrop { background:transparent; }
+.agPickerList { display:grid; gap:3px; }
+.agPicker button { font:inherit; border:0; border-radius:5px; background:transparent; color:#f0e9de; padding:9px 11px; text-align:left; width:100%; cursor:pointer; box-shadow:none; }
+.agPicker button:hover,.agPicker button:focus-visible { background:#ffffff17; outline:none; }
+.agPicker button.chosen { background:#d6bd8c; color:#302615; }
+.agPicker input { box-sizing:border-box; font:inherit; background:#090f1577; color:#fff3df; border:1px solid #bcc7cb44; border-radius:5px; padding:8px; width:100%; margin:0 0 7px; }
+.agPickerYear { display:flex; gap:5px; align-items:center; }
+.agPickerYear button { width:36px; text-align:center; }
+.agPickerYear input { text-align:center; margin:0; min-width:0; }
+.agPickerMonths { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-top:10px; }
+.agPickerMonths button { text-align:center; }
+.ag.ag dialog:not(.stub) h3 { color:#fff0d6; }
+.ag.ag dialog.sheet .ops button:not(.gold),.ag.ag dialog.sheet .formbody button.favor { color:#eddfc5; background:#ffffff12; }
+.ag.ag dialog.sheet .ops button.gold { color:#2b2114; background:#e1c18f; }
+.ag.ag dialog.sheet .formbody button.favor[aria-pressed=true] { color:#ffebd0; background:#874239; }
+.ag.ag dialog.sheet .formbody .stars button { color:#d6bb85; }
+.agPicker[popover] button { background:transparent !important; color:#ece7de !important; }
+.agPicker[popover] button:hover,.agPicker[popover] button:focus-visible { background:#ffffff19 !important; }
+.agPicker[popover] button.chosen { background:#d6bd8c !important; color:#302615 !important; }
+.agPicker[popover] input { background:#101820 !important; color:#fff1d9 !important; }
+.agDatePicker[popover] { padding:12px; background:linear-gradient(145deg,#252d33,#141b21 75%); border:1px solid #7b85875c; border-radius:11px; }
+.ag .agDatePicker button { margin:0; }
+.agDateHead { display:grid; grid-template-columns:36px minmax(0,1fr) 36px; align-items:center; gap:6px; margin-bottom:10px; }
+.agDatePicker .agDateHead button { padding:5px; text-align:center; min-height:34px; }
+.agDatePicker .agDateHead .agDateTitle { background:#0e171d !important; border:1px solid #69747b80; font-weight:600; color:#f4e7cd !important; }
+.agDateGrid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; align-items:center; text-align:center; }
+.agDatePicker .agDateGrid button { padding:0; text-align:center; min-width:0; height:34px; border-radius:6px; }
+.agDatePicker .agDateWeek { color:#aeb8b8; font-size:12px; padding:5px 0; }
+.agDatePicker .agDateGrid button.today:not(.chosen) { box-shadow:inset 0 0 0 1px #d6bd8caa; color:#e7cb96 !important; }
+.agDatePicker .agDateGrid.agDateMonths { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.agDatePicker .agDateGrid.agDateMonths button { height:42px; }
+.agDateFooter { display:flex; justify-content:space-between; gap:8px; margin-top:8px; border-top:1px solid #d6bd8c2e; padding-top:7px; }
+.agDatePicker .agDateFooter button { width:auto; padding:5px 8px; color:#d6bd8c !important; }
+.agDatePicker button:disabled { opacity:.3; cursor:default; }
+
+/* Compact short menus and keep the editor's scroll area inside its card. */
+.agPicker[popover] { min-width:0; }
+.agPickerCompact[popover] { padding:5px; max-height:min(280px,70vh); }
+.agPickerCompact .agPickerList { gap:2px; }
+.ag .agPickerCompact .agPickerList button { height:31px; min-height:31px; margin:0; padding:4px 10px; font-size:12px; text-align:center; }
+.ag.ag dialog.sheet[open] { display:flex; flex-direction:column; overflow:hidden; }
+.ag.ag dialog.sheet .formbody { flex:1 1 auto; max-height:none; overflow-y:auto; scrollbar-gutter:auto; scrollbar-width:none; }
+.ag.ag dialog.sheet .formbody::-webkit-scrollbar { display:none; }
+.ag.ag dialog.sheet > .ops { flex:0 0 auto; }
+
+/* Align filter controls and avoid the theme's search focus ring. */
+.ag.ag .libraryToolbar > :is(button,select,input),
+.ag.ag .dbTabs > :is(button,input) { height:44px; min-height:44px; box-sizing:border-box; margin-top:0; margin-bottom:0; padding-top:0; padding-bottom:0; }
+.ag.ag :is(.libraryToolbar,.dbTabs) > input[type=search] { border-color:transparent; box-shadow:none; transition:none; }
+.ag.ag :is(.libraryToolbar,.dbTabs) > input[type=search]:focus { outline:none !important; box-shadow:none !important; border-color:transparent !important; background:#1e2427 !important; color:#eee5d5 !important; }
+

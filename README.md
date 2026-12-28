@@ -1,44 +1,61 @@
 # Afterglow
 
-[简体中文](README.zh-CN.md) · [Download 1.0.10](https://github.com/hu2849901083-source/Afterglow/releases/tag/1.0.10) · Obsidian desktop 1.8.0+
+[简体中文](README.zh-CN.md) · [Latest release](https://github.com/hu2849901083-source/Afterglow/releases/latest)
 
-A film diary for the moments after the credits. Keep a still, a few lines about the evening and a ticket for each time you watched.
+> The credits end. Some films stay with you.
 
-![Theater with a film, viewing timeline and memory reel](theater.png)
+Afterglow brings a private screening room into Obsidian. Keep posters, dates, viewing notes and a little ticket for the films you want to remember.
 
-## Make your first ticket
+![Interstellar in the author's real Obsidian vault](theater.png)
 
-1. Click the film icon in the ribbon. Choose **添加记录** to add a film, a date and a poster. To use English throughout, go to **Settings → Afterglow → English** first. The film pages start in Chinese and settings start in English.
-2. Pick a film in **Theater**. Click **Movie ticket** and select a viewing date. The same film can have several dates.
-3. Click **Download ticket**, choose a layout and save the PNG. For a widescreen ticket, choose a still and drag to frame it.
+## A film diary that feels like yours
 
-![A real ticket rendered from the sample library](stub.png)
+- **Screening room** with a film reel, a viewing timeline and shelves for watching, watched, watchlist and favorites.
+- **Library** with poster and list views, tags, search and manual ordering.
+- **Rewatch calendar** to revisit the nights you watched each film.
+- **Douban preview and import** with matching and confirmation before adding records.
+- **Viewing notes** linked to Markdown in your vault.
+- **Movie tickets** made from your favorite frames, with dates and ratings.
+- **Sound controls** with individual effect switches and replaceable samples.
+- **Chinese and English** interface options in plugin settings.
 
-## Find a film again
+![The real film library](library.png)
 
-- **Theater** — Search your library or pick a poster from a category to put it on the big screen. The timeline lets you jump to another viewing.
-- **My library** — Filter by status, favorites or tags. Switch between posters, a list and a calendar. Open a record to edit it or follow its viewing note.
-- **Douban** — Enter your profile URL or ID. Preview your collection, review matches and choose what to import. Check the account in the web viewer if a page requires sign-in. Douban can limit requests or restrict visibility. You can also enter films manually.
+## Start with a story
 
-![Poster view with sample films and tag filters](library.png)
+A fresh installation opens an interactive demo and a welcome dialog. Browse first or add your first film. Once a real film is saved or imported, the demo retires and stays retired even after the last film is deleted.
 
-![Viewing dates, personal review and ticket controls](ticket.png)
+The reel and card lists respond to wheel and drag speed, then slow down with inertia. Manual card reordering remains available. Reduced-motion preferences are respected.
 
-All screenshots use fictional records and original demo artwork. The images are optional and are not part of the install.
+![Interstellar movie ticket](ticket.png)
 
-## Install or update manually
+![Viewing calendar](calendar.png)
 
-Download **main.js**, **manifest.json** and **styles.css** from the [release](https://github.com/hu2849901083-source/Afterglow/releases/tag/1.0.10). Put them in `.obsidian/plugins/afterglow-cinema/` in your vault. Reload Obsidian and enable Afterglow under Community plugins. Back up your vault before upgrading. Keep your existing data files when replacing these three files.
+These are genuine desktop screenshots from the author's Obsidian vault, cropped to the plugin area. Film artwork belongs to its respective owners. The private collection shown here is separate from the plugin download.
 
-## Storage and privacy
+## Install and update
 
-- Library records, preferences, the Douban preview and media live in **Afterglow/资料**. Cached posters default to **Afterglow/附件/海报**. Viewing notes use **观影随笔**. Older installations can migrate from plugin data on first open. Language and view state are local to the device.
-- For sync, include the entire **Afterglow** folder, viewing notes, linked attachments and any custom poster folder. Remotely Save with OneDrive is optional and handles its own network transfers. Wait for it to finish before editing on another device. Reload the library in settings after downloading changes.
-- The diary works offline with local files. Douban lookups and imports read movie.douban.com through the vault's web session. Poster downloads use Douban image hosts. Opening external images, websites or links contacts the selected service. Review the preset theater links or replace them with your own. The optional VideoNote Pro link opens the Chrome Web Store. Afterglow does not collect telemetry.
-- The desktop app uses Electron for web browsing and may read local system sounds on Windows. Your vault and exported backups can contain private reviews, identifiers and media. Keep them private.
+Requires **Obsidian desktop 1.8.0+**. Search for **Afterglow** in Community plugins.
 
-## Source
+For manual installation, download main.js, manifest.json and styles.css from the [latest GitHub release](https://github.com/hu2849901083-source/Afterglow/releases/latest), place them in .obsidian/plugins/afterglow-cinema, then reload the plugin.
 
-The repository root contains the readable JavaScript loaded by Obsidian. No build step is required. Run `node --check main.js` and test changes in a separate desktop vault. Release tags match the manifest version exactly.
+Legacy libraries, Douban previews, images and sound samples migrate automatically. Content hashes deduplicate shared files. Verified legacy duplicates go to the system recycle bin only after data verification and a reference scan. Missing assets, edits, conflicts and unavailable recycling stop cleanup. Complete an upgrade on one device and let your vault sync before opening another.
+
+## Data and privacy
+
+| Location | Contents |
+|---|---|
+| Afterglow/数据 | Film library, preferences, Douban preview and migration receipt |
+| Afterglow/资源 | Deduplicated images and custom sound samples |
+| Viewing Markdown notes | Existing linked notes and 观影随笔 |
+| Local device | Language and interface state |
+
+Include data, resources, notes and attachments when syncing. Douban import reads accessible movie.douban.com pages through the vault's web session and downloads posters from Douban image hosts. Access restrictions may interrupt a sync. Local records remain available offline. External theater links and the optional VideoNote Pro link contact their respective websites. There is no telemetry.
+
+Reference checks cover visible text, configuration, metadata and open editors in the current vault. References in other vaults or unsynced devices are outside that scope. Recycled files can be restored with your operating system.
+
+## Development and feedback
+
+The source is organized into modules. Run node check.cjs to build and verify the plugin. Read the [development notes](DEVELOPMENT.md), or [open an issue](https://github.com/hu2849901083-source/Afterglow/issues) with your version and steps to reproduce.
 
 [MIT license](LICENSE)

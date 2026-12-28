@@ -1,0 +1,93 @@
+/* Afterglow introduction in the native settings tab */
+.afterglowPreferences .agIntro {
+  border:1px solid var(--background-modifier-border);
+  border-radius:var(--radius-l,12px);
+  overflow:hidden;
+}
+.afterglowPreferences .agIntroMarquee {
+  padding:20px 22px 16px;
+  background:linear-gradient(140deg,rgba(203,160,92,.10),transparent 75%);
+}
+.afterglowPreferences .agIntroMarquee h2 {
+  margin:0 0 8px;
+  font:600 21px/1.4 "STZhongsong","SimSun",serif;
+  color:var(--text-normal);
+}
+.afterglowPreferences .agIntroTicket {
+  display:block;
+  width:100%;
+  max-width:540px;
+  height:auto;
+  aspect-ratio:2/1;
+  margin:18px auto 12px;
+  filter:drop-shadow(0 5px 7px #0003);
+}
+.afterglowPreferences .agIntroMarquee small {
+  display:block;
+  text-align:center;
+  color:var(--text-muted);
+  font-size:var(--font-ui-smaller,12px);
+  line-height:1.6;
+}
+.afterglowPreferences .agIntro .glyph {
+  width:20px;
+  height:20px;
+  color:var(--text-muted);
+  stroke:currentColor;
+  stroke-width:1.6;
+  fill:none;
+}
+.afterglowPreferences :is(.agIntro,.agIntroFlow) p {
+  margin:4px 0 0;
+  color:var(--text-muted);
+  font-size:var(--font-ui-small,13px);
+  line-height:1.7;
+}
+.afterglowPreferences .agIntroFeature {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:14px;
+  margin:0 22px;
+  padding:16px 0;
+  border-top:1px solid var(--background-modifier-border);
+}
+.afterglowPreferences :is(.agIntroFeature,.agIntroFlow) strong {
+  color:var(--text-normal);
+  font-size:var(--font-ui-medium,14px);
+  font-weight:600;
+}
+.afterglowPreferences .agIntroFlow {
+  border-inline-start:3px solid var(--interactive-accent);
+  margin:20px 0;
+  padding:4px 14px;
+}
+.afterglowPreferences .agIntroFlow a {color:var(--text-accent);font-weight:600;}
+@container (max-width:520px) {
+  .afterglowPreferences .agPrefsTabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+  .afterglowPreferences .agPrefsTabs button:first-child {grid-column:1/-1;}
+  .afterglowPreferences .agPrefsTabs button {flex:1 0 auto;padding-inline:8px;}
+  .afterglowPreferences .agIntroMarquee {padding:16px;}
+  .afterglowPreferences .agIntroMarquee h2 {font-size:18px;}
+  .afterglowPreferences .agIntroFeature {margin-inline:15px;gap:10px;}
+}
+
+.afterglowPreferences .agLanguages {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:0 0 16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--background-modifier-border);
+}
+.afterglowPreferences .agLanguages strong {margin-inline-end:auto;font-size:var(--font-ui-small,13px);}
+.afterglowPreferences .agLanguages button {padding-inline:12px;border-radius:var(--radius-m,8px);}
+.afterglowPreferences .agLanguages button[aria-pressed=true] {background:var(--interactive-accent);color:var(--text-on-accent);}
+.afterglowPreferences[lang=en] .agPrefsTabs {grid-template-columns:1.15fr 1fr 1.4fr 1.4fr .8fr;}
+.afterglowPreferences[lang=en] .agPrefsTabs button {white-space:normal;line-height:1.25;min-width:0;}
+.ag[lang=en] :is(.counts button,.mast .links button) {letter-spacing:normal;}
+.ag[lang=en] :is(.formRow, .strip, .tabs, .actions) {flex-wrap:wrap;}
+.ag[lang=en] dialog :is(button,label) {overflow-wrap:anywhere;}
+@container (max-width:520px) {
+  .afterglowPreferences[lang=en] .agPrefsTabs {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .afterglowPreferences .agLanguages {flex-wrap:wrap;}
+}
