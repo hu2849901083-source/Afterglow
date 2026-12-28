@@ -7,6 +7,7 @@ const code = fs.readFileSync(path.join(__dirname,'../dist/main.js'),'utf8');
 class Element extends EventTarget {
   constructor(tag = 'div') {
     super();
+    this.value = '';
     this.tagName = tag.toUpperCase();
     this.ownerDocument = document;
     this.children = [];
@@ -16,13 +17,15 @@ class Element extends EventTarget {
     this.classList = {
       contains: key => (this.className || '').split(' ').includes(key),
       add: (...names) => this.className = [this.className,...names].join(' '),
-      remove(){this.removed=true;if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(child=>child!==this)}, toggle(){}, replace(){},
+      remove(){this.removed=true;if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(child=>child!==this)}, toggle(name,enabled){if(enabled)this.add(name)}, replace(){},
     };
     this.isConnected = true;
     this.scrollTop = this.scrollLeft = 0;
     this.clientWidth = this.offsetWidth = 980;
     this.clientHeight = this.offsetHeight = 600;
   }
+  get parentNode(){return this.parentElement}
+  insertBefore(node,before){this.children.splice(this.children.indexOf(before),0,node);node.parentElement=this}
   get childNodes(){return this.children}
   get firstChild(){return this.children[0]}
   get firstElementChild(){return this.firstChild}
@@ -49,7 +52,7 @@ class Element extends EventTarget {
   showPopover(){this.open=true}
   hidePopover(){this.open=false}
   showModal(){this.open=true}
-  close(){this.open=false;this.dispatchEvent(new Event('close'))}
+  close(){this.open=false;this.dispatchEvent(new Event('close'));this.onclose?.()}
 }
 const document={createDocumentFragment:()=>new Element('fragment'),createElement:t=>new Element(t),createElementNS:(ns,t)=>new Element(t),defaultView:{AbortController},addEventListener(){}};
 const settings=[];
@@ -91,6 +94,65 @@ Object.assign(plugin,{
  await createNoteHandler(mock)({id:1,title:'电影日记'});
  assert.equal(opened,similar);
  const cinema = vm.runInNewContext("load('cinema/index').cinema",context);
+ {
+   const root = new Element();
+   let saved;
+   const film = {id:'repeat',title:'重看测试',status:'看过',date:'2020-09-21',replays:['2020-09-24']};
+   cinema(root,[film],async rows=>{saved=JSON.parse(JSON.stringify(rows[0]))},async()=>{},async()=>{},async()=>[],{mute:true,welcomeSeen:true});
+   const view = context.demoTestView;
+   const openEditor = () => {
+     view.edit(view.rows[0]);
+     const control = root.querySelector('.watchDates');
+     const click = new Event('click');
+     Object.defineProperty(click,'target',{value:control});
+     root.dispatchEvent(click);
+     return control;
+   };
+   const day = n => root.querySelector('.agDateGrid').querySelectorAll('button').find(b=>b.textContent===String(n));
+   const save = () => root.querySelector('.sheet').querySelector('.ops').querySelector('.gold').onclick();
+   let control = openEditor();
+   day(22).onclick();
+   await root.querySelector('.ops').querySelectorAll('button').find(b=>b.textContent==='取消').onclick();
+   assert.equal(saved,undefined);
+   assert.equal(view.rows[0].replays.length,1);
+   control = openEditor();
+   assert.equal(control.watchDays.size,2);
+   day(23).onclick();
+   assert.equal(control.value,'2020-09-23');
+   assert.match(control.textContent,/2刷/);
+   assert.equal(day(23).getAttribute('aria-pressed'),'true');
+   assert.equal(day(24).getAttribute('aria-pressed'),'true');
+   root.querySelector('.watchLog').firstChild.onclick();
+   assert.equal(control.value,'2020-09-24');
+   assert.equal(control.watchDays.size,3);
+   day(23).onclick();
+   assert.equal(control.watchDays.size,2);
+   assert.equal(control.value,'2020-09-24');
+   day(21).onclick();
+   assert.match(control.textContent,/初看/);
+   day(24).onclick();
+   assert.equal(control.value,'');
+   assert(!control.disabled);
+   assert.equal(view.rows[0].date,'2020-09-21');
+   assert.equal(saved,undefined);
+   await save();
+   assert.equal(saved.date,'');
+   assert.deepEqual(saved.replays,[]);
+   assert.equal(saved.status,'看过');
+   control = openEditor();
+   assert.equal(control.watchDays.size,0);
+   control.toggleViewing('9999-12-31');
+   assert.equal(control.watchDays.size,0);
+   control.toggleViewing('2021-02-01');
+   control.toggleViewing('2020-09-21');
+   control.selectViewing('2021-02-01');
+   await save();
+   assert.equal(saved.date,'2020-09-21');
+   assert.deepEqual(saved.replays,['2021-02-01']);
+   assert.equal(view.currentViewing(view.rows[0]),'2021-02-01');
+   root.afterglowCleanup();root.afterglowStopUi();
+   console.log('PASS viewing date toggles, numbering, draft isolation and save');
+ }
  for(const source of ['manual','douban']){
    let disk;
    const root=new Element();

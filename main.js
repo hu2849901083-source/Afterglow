@@ -2908,6 +2908,9 @@ const englishLabels = new Map([
   ["银幕胶片","Film strip"],
   ["选择图片后可拖动取景","Select an image to crop"],
   ["观影日期","Watch date"],
+  ["点击添加观影记录","Click to add a viewing"],
+  ["点击移除这次观影","Click to remove this viewing"],
+  ["点击日期添加或移除观影记录，点击刷次跳转","Toggle dates to add or remove viewings. Choose a viewing to jump to it."],
   ["下载 PNG","Download PNG"],
   ["票根生成失败，请重试","Ticket generation failed. Try again."],
   ["正在制票…","Printing…"],
@@ -4112,28 +4115,39 @@ function createEditor(cinemaView) {
     let inline = el(basics, 'div', 'formrow');
     let progress = field(inline, 'status', '状态', 'select');
     const watchLabel = el(inline, 'div', 'watchField', '观影日期');
-    const needsDate = !cinemaView.datesOf(z).length;
-    const finish = el(watchLabel, needsDate ? 'input' : 'button', needsDate ? 'firstWatchDate' : 'watchDates');
-    finish.type = 'button';
-    finish.setAttribute('aria-haspopup', 'dialog');
-    finish.watchDays = new Set(cinemaView.datesOf(z));
-    function displayViewing(date) {
-      finish.value = date;
-      finish.textContent = date ? formatDate(date) + ' · ' + viewingLabel(z, date) : '暂无记录';
-      finish.setAttribute('aria-label', '观影日期 · ' + finish.textContent);
-    }
-    finish.disabled = !finish.watchDays.size;
-    finish.selectViewing = value => {
-      cinemaView.selectViewing(x, value);
-      displayViewing(value);
-    };
-    displayViewing(cinemaView.currentViewing(x || z));
-    if (needsDate) {
-      finish.removeAttribute('aria-haspopup');
-      delete finish.watchDays;
-      finish.disabled = false;
+    const finish = el(watchLabel, x ? 'button' : 'input', x ? 'watchDates' : 'firstWatchDate');
+    finish.max = today();
+    if (x) {
+      const days = new Set(cinemaView.datesOf(x));
+      finish.type = 'button';
+      finish.setAttribute('aria-haspopup', 'dialog');
+      finish.watchDays = days;
+      function displayViewing(date) {
+        finish.value = date;
+        finish.textContent = date ? formatDate(date) + ' · ' + viewingLabel(z, date) : '暂无记录';
+        finish.setAttribute('aria-label', '观影日期 · ' + finish.textContent);
+      }
+      finish.toggleViewing = value => {
+        const adding = !days.has(value);
+        if (adding) {
+          if (!cinemaView.validDate(value) || value > today()) return;
+          if (!days.size) progress.value = '看过';
+          days.add(value);
+        } else {
+          days.delete(value);
+        }
+        changed = true;
+        Object.assign(z, withViewings(z, days));
+        const fallback = days.has(finish.value) ? finish.value : z.replays.at(-1) || z.date;
+        displayViewing(adding ? value : fallback);
+      };
+      finish.selectViewing = value => {
+        if (!changed) cinemaView.selectViewing(x, value);
+        displayViewing(value);
+      };
+      displayViewing(cinemaView.currentViewing(x));
+    } else {
       finish.type = 'date';
-      finish.max = today();
       finish.value = '';
       finish.setAttribute('aria-label', '补充观影日期');
       if (cinemaView.uiLanguage==='en') {
@@ -4410,7 +4424,7 @@ function createEditor(cinemaView) {
         if (x && labels(x.cast) === z.cast) z.cast = x.cast;
         if (x && labels(x.director) === z.director) z.director = x.director;
         if (!z.title) throw Error('请填写片名');
-        if (needsDate && finish.value) {
+        if (!x && finish.value) {
           if (!cinemaView.validDate(finish.value) || finish.value > today()) throw Error('请选择已发生的观影日期');
           z = withViewings(z, [finish.value]);
         }
@@ -4440,6 +4454,7 @@ function createEditor(cinemaView) {
         cinemaView.prefs.colors = colors;
         try {
           await cinemaView.commit(x ? cinemaView.rows.map((y) => (y === x ? z : y)) : [z, ...cinemaView.rows], within ? cinemaView.selected.id : z.id, () => {
+            cinemaView.viewingFocus.set(z.id, focusDay);
             if (x === cinemaView.selected || !within) cinemaView.activeDay = focusDay;
             if (focusCalendar) {
               cinemaView.day = focusDay;
@@ -5991,11 +6006,18 @@ function cinemaMenus(root) {
             const value=key(year,month,d);
             const b=button(String(d),()=>{
               if (!watched) return choose(value);
-              control.selectViewing(value);
+              control.toggleViewing(value);
               render();
+              grid.querySelector('[aria-label="' + value + '"]')?.focus({preventScroll:true});
             },watched ? watched.has(value) : control.value===value);
-            if (watched) b.setAttribute('aria-pressed',String(control.value === value));
-            b.disabled=watched ? !watched.has(value) : !inRange(value) || !!control.watchMarks?.has(value);
+            if (watched) {
+              b.setAttribute('aria-pressed',String(watched.has(value)));
+              b.classList.toggle('currentViewing',control.value === value);
+              if (watched.has(value) || inRange(value)) {
+                b.title = watched.has(value) ? '点击移除这次观影' : '点击添加观影记录';
+              }
+            }
+            b.disabled=watched ? !watched.has(value) && !inRange(value) : !inRange(value) || !!control.watchMarks?.has(value);
             b.setAttribute('aria-label',value);
             if(value===todayKey)b.classList.add('today');
             grid.append(b);
@@ -6017,7 +6039,10 @@ function cinemaMenus(root) {
             jump.setAttribute('aria-pressed', String(day === control.value));
             log.prepend(jump);
           }
-          footer.append(log);
+          const hint = doc.createElement('div');
+          hint.className = 'watchHint';
+          hint.textContent = '点击日期添加或移除观影记录，点击刷次跳转';
+          footer.append(hint, log);
           const current = log.querySelector('[aria-pressed=true]');
           if (current) {
             const alignCurrent = () => {
@@ -6055,7 +6080,7 @@ function cinemaMenus(root) {
     const h=popup.getBoundingClientRect().height;
     popup.style.left=Math.max(10,Math.min(r.left,doc.defaultView.innerWidth-width-10))+'px';
     popup.style.top=Math.max(10,Math.min(r.bottom+6,doc.defaultView.innerHeight-h-10))+'px';
-    (popup.querySelector('input[type=search]') || (control.watchDays && popup.querySelector('.agDateGrid button[aria-pressed=true]')) ||
+    (popup.querySelector('input[type=search]') || (control.watchDays && popup.querySelector('.agDateGrid button.currentViewing')) ||
       popup.querySelector('button.chosen') || popup.querySelector('button'))?.focus();
   }
   function control(e){

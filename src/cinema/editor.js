@@ -36,28 +36,39 @@ function createEditor(cinemaView) {
     let inline = el(basics, 'div', 'formrow');
     let progress = field(inline, 'status', '状态', 'select');
     const watchLabel = el(inline, 'div', 'watchField', '观影日期');
-    const needsDate = !cinemaView.datesOf(z).length;
-    const finish = el(watchLabel, needsDate ? 'input' : 'button', needsDate ? 'firstWatchDate' : 'watchDates');
-    finish.type = 'button';
-    finish.setAttribute('aria-haspopup', 'dialog');
-    finish.watchDays = new Set(cinemaView.datesOf(z));
-    function displayViewing(date) {
-      finish.value = date;
-      finish.textContent = date ? formatDate(date) + ' · ' + viewingLabel(z, date) : '暂无记录';
-      finish.setAttribute('aria-label', '观影日期 · ' + finish.textContent);
-    }
-    finish.disabled = !finish.watchDays.size;
-    finish.selectViewing = value => {
-      cinemaView.selectViewing(x, value);
-      displayViewing(value);
-    };
-    displayViewing(cinemaView.currentViewing(x || z));
-    if (needsDate) {
-      finish.removeAttribute('aria-haspopup');
-      delete finish.watchDays;
-      finish.disabled = false;
+    const finish = el(watchLabel, x ? 'button' : 'input', x ? 'watchDates' : 'firstWatchDate');
+    finish.max = today();
+    if (x) {
+      const days = new Set(cinemaView.datesOf(x));
+      finish.type = 'button';
+      finish.setAttribute('aria-haspopup', 'dialog');
+      finish.watchDays = days;
+      function displayViewing(date) {
+        finish.value = date;
+        finish.textContent = date ? formatDate(date) + ' · ' + viewingLabel(z, date) : '暂无记录';
+        finish.setAttribute('aria-label', '观影日期 · ' + finish.textContent);
+      }
+      finish.toggleViewing = value => {
+        const adding = !days.has(value);
+        if (adding) {
+          if (!cinemaView.validDate(value) || value > today()) return;
+          if (!days.size) progress.value = '看过';
+          days.add(value);
+        } else {
+          days.delete(value);
+        }
+        changed = true;
+        Object.assign(z, withViewings(z, days));
+        const fallback = days.has(finish.value) ? finish.value : z.replays.at(-1) || z.date;
+        displayViewing(adding ? value : fallback);
+      };
+      finish.selectViewing = value => {
+        if (!changed) cinemaView.selectViewing(x, value);
+        displayViewing(value);
+      };
+      displayViewing(cinemaView.currentViewing(x));
+    } else {
       finish.type = 'date';
-      finish.max = today();
       finish.value = '';
       finish.setAttribute('aria-label', '补充观影日期');
       if (cinemaView.uiLanguage==='en') {
@@ -334,7 +345,7 @@ function createEditor(cinemaView) {
         if (x && labels(x.cast) === z.cast) z.cast = x.cast;
         if (x && labels(x.director) === z.director) z.director = x.director;
         if (!z.title) throw Error('请填写片名');
-        if (needsDate && finish.value) {
+        if (!x && finish.value) {
           if (!cinemaView.validDate(finish.value) || finish.value > today()) throw Error('请选择已发生的观影日期');
           z = withViewings(z, [finish.value]);
         }
@@ -364,6 +375,7 @@ function createEditor(cinemaView) {
         cinemaView.prefs.colors = colors;
         try {
           await cinemaView.commit(x ? cinemaView.rows.map((y) => (y === x ? z : y)) : [z, ...cinemaView.rows], within ? cinemaView.selected.id : z.id, () => {
+            cinemaView.viewingFocus.set(z.id, focusDay);
             if (x === cinemaView.selected || !within) cinemaView.activeDay = focusDay;
             if (focusCalendar) {
               cinemaView.day = focusDay;

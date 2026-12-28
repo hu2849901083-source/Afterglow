@@ -6543,7 +6543,7 @@
   color:#e5d5bc !important;
   background:#ffffff09 !important;
 }
-.agPicker.watchCalendar .agDateGrid button.chosen[aria-pressed=false] {
+.agPicker.watchCalendar .agDateGrid button.chosen:not(.currentViewing) {
   color:#edc989 !important;
   background:#dcb47121 !important;
   box-shadow:inset 0 0 0 1px #e6bf7859;
@@ -6553,7 +6553,7 @@
 
 .ag.ag dialog.fcPicker:focus { outline:none; }
 
-.agPicker.watchCalendar .agDateGrid button.chosen[aria-pressed=true],
+.agPicker.watchCalendar .agDateGrid button.chosen.currentViewing,
 .agPicker.watchCalendar .watchLog button[aria-pressed=true] {
   color:#302615 !important;
   background:#e5c38d !important;
@@ -6565,7 +6565,14 @@
   background:#dcb47117 !important;
   box-shadow:inset 0 0 0 1px #e6bf7826;
 }
-.agPicker.watchCalendar .watchLog { scroll-behavior:auto; }
+.agPicker.watchCalendar .watchLog { scroll-behavior:auto; min-height:31px; }
+.agPicker.watchCalendar .watchHint {
+  color:#d7c7ab;
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+  padding:2px 0 7px;
+}
 .ag .agPicker[popover] input[type=search],
 .ag .agPicker[popover] input[type=search]:is(:hover,:focus,:focus-visible) {
   border-color:transparent !important;
