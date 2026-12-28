@@ -1,4 +1,5 @@
 const englishLabels = new Map([
+  ['已看','Watched'],
   ['冒险','Adventure'], ['二刷','Second watch'], ['三刷','Third watch'],
   ['屏','Screen'],['已选','Selected'],['初看','First watch'],['想看','Watchlist'],['看过','Watched'],['在看','Watching'],
   ["国产剧","Chinese TV"],

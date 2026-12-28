@@ -2561,6 +2561,7 @@ module.exports = { createDouban };
 },
 "ui/language": function(module, load) {
 const englishLabels = new Map([
+  ['已看','Watched'],
   ['冒险','Adventure'], ['二刷','Second watch'], ['三刷','Third watch'],
   ['屏','Screen'],['已选','Selected'],['初看','First watch'],['想看','Watchlist'],['看过','Watched'],['在看','Watching'],
   ["国产剧","Chinese TV"],
@@ -6375,7 +6376,7 @@ function createHall(cinemaView) {
         shelf = el(below, 'section', 'shelf');
 
       let counts = el(shelf, 'div', 'counts');
-      const priority = ['在看','想看','收藏','看过'];
+      const priority = ['收藏','在看','想看','看过'];
       const groups = new Map(priority.map(key => [key, []]));
       for (const row of cinemaView.rows) {
         groups.get(row.status)?.push(row);
@@ -6388,7 +6389,7 @@ function createHall(cinemaView) {
         let stamp = el(b, 'i', 'medallion');
         icon(stamp, { 在看: 'clap', 想看: 'ticket', 看过: 'watched', 收藏: 'favoriteOutline' }[filter]);
         let print = el(b, 'div', 'coupon');
-        el(print, 'span', '', filter);
+        el(print, 'span', '', filter === '看过' ? '已看' : filter);
         el(
           print,
           'small',
@@ -6435,7 +6436,7 @@ function createHall(cinemaView) {
         next?.focus({preventScroll:true});
         next?.scrollIntoView({block:'nearest',inline:'nearest'});
       };
-      showShelf(cinemaView.hallFilter || priority.find(filter => groups.get(filter).length) || '在看');
+      showShelf(cinemaView.hallFilter || priority.find(filter => groups.get(filter).length) || '收藏');
 
       return;
     }

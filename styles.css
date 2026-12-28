@@ -8010,19 +8010,25 @@
 .ag .chooseArtwork {padding:8px 12px;border:1px solid #d1b27a55;border-radius:6px;background:#d1b27a18;color:#e2cfab;}
 .ag .artworkFilename {font-size:12px;color:#b9b5aa;overflow-wrap:anywhere;max-width:100%;}
 
-.ag.ag dialog.stubEnglish .torn .watchSelect {
-  width:27ch;
-  min-width:25ch;
-  max-width:none;
-  flex:0 1 27ch;
+.ag.ag dialog.stub.stubEnglish .torn select.watchSelect,
+.ag.ag[lang=en] dialog.stub .torn select.watchSelect {
+  width:300px;
+  min-width:290px;
+  max-width:100%;
+  flex:0 0 300px;
   box-sizing:border-box;
+  padding-right:36px;
+  font:600 13px/1.2 Consolas,monospace;
 }
-.ag.ag dialog.stubEnglish .torn {flex-wrap:wrap;gap:10px;}
-.ag.ag dialog.stubEnglish .torn .barcode {margin-left:auto;}
+.ag.ag dialog.stub.stubEnglish .torn,
+.ag.ag[lang=en] dialog.stub .torn {flex-wrap:wrap;gap:10px;}
+.ag.ag dialog.stub.stubEnglish .torn .barcode {margin-left:auto;}
 @media(max-width:560px) {
-  .ag.ag dialog.stubEnglish .torn .barcode,
-  .ag.ag dialog.stubEnglish .torn .watchCount {display:none;}
-  .ag.ag dialog.stubEnglish .torn .watchSelect {
-    width:100%;min-width:0;max-width:100%;flex:1 1 27ch;
+  .ag.ag dialog.stub.stubEnglish .torn .barcode,
+  .ag.ag dialog.stub.stubEnglish .torn .watchCount {display:none;}
+  .ag.ag dialog.stub.stubEnglish .torn select.watchSelect,
+  .ag.ag[lang=en] dialog.stub .torn select.watchSelect {
+    width:100%;min-width:0;max-width:100%;flex:1 1 300px;
+    font-size:12px;
   }
 }
