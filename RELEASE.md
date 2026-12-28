@@ -1,4 +1,4 @@
-# Afterglow 2.1.24
+# Afterglow 2.1.25
 
-- Align Douban sync status with the action buttons, inside the left column of the sync controls.
-- 豆瓣同步提示与右侧按钮垂直居中，在同步控制区域左侧对齐，避免贴近横幅底部。
+- Position Douban sync status below the sync button, aligned to its left edge, near the last-sync line. The message does not shift the controls.
+- 同步提示显示在同步预览按钮下方，左侧与按钮左边框对齐，高度接近最近同步文字，出现和消失时按钮保持原位。
