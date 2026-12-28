@@ -1,0 +1,17 @@
+
+.ag.ag dialog.stubEnglish .torn .watchSelect {
+  width:27ch;
+  min-width:25ch;
+  max-width:none;
+  flex:0 1 27ch;
+  box-sizing:border-box;
+}
+.ag.ag dialog.stubEnglish .torn {flex-wrap:wrap;gap:10px;}
+.ag.ag dialog.stubEnglish .torn .barcode {margin-left:auto;}
+@media(max-width:560px) {
+  .ag.ag dialog.stubEnglish .torn .barcode,
+  .ag.ag dialog.stubEnglish .torn .watchCount {display:none;}
+  .ag.ag dialog.stubEnglish .torn .watchSelect {
+    width:100%;min-width:0;max-width:100%;flex:1 1 27ch;
+  }
+}

@@ -1,4 +1,5 @@
 const englishLabels = new Map([
+  ['冒险','Adventure'], ['二刷','Second watch'], ['三刷','Third watch'],
   ['屏','Screen'],['已选','Selected'],['初看','First watch'],['想看','Watchlist'],['看过','Watched'],['在看','Watching'],
   ["国产剧","Chinese TV"],
   ["美剧","US TV"],
@@ -676,7 +677,13 @@ function localizeLabel(value) {
   if (englishLabels.has(value)) return englishLabels.get(value);
   const trimmed = value.trim();
   if (englishLabels.has(trimmed)) return value.replace(trimmed,englishLabels.get(trimmed));
-  return value.replace(/^(\d+) 部 \/ 点击编辑( · 拖动排序)?$/, (_,n,drag) => n + ' films · Click to edit' + (drag ? ' · Drag to reorder' : ''))
+  const chineseWatches = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10};
+  const count = trimmed.match(/^([一二三四五六七八九十])刷$/);
+  if (count) return value.replace(trimmed,'Watch '+chineseWatches[count[1]]);
+  return value.replace(/^(冒险|美剧|科幻|剧情|犯罪|爱情|音乐|喜剧|动作|悬疑|惊悚|动画|奇幻)(?=\s|$)/,x=>englishLabels.get(x)||x)
+    .replace(/([\s·])(冒险|美剧|科幻|剧情|犯罪|爱情|音乐|喜剧|动作|悬疑|惊悚|动画|奇幻)(?=\s|$)/g,(_,gap,x)=>gap+(englishLabels.get(x)||x))
+    .replace(/^(\s*·\s*)主演(\s*)$/,'$1Cast$2')
+    .replace(/^(\d+) 部 \/ 点击编辑( · 拖动排序)?$/, (_,n,drag) => n + ' films · Click to edit' + (drag ? ' · Drag to reorder' : ''))
     .replace(/^(\d{4})年(\d+)月$/, '$1 / $2')
     .replace(/^(\d+)年$/, '$1')
     .replace(/^(\d+)月$/, '$1')

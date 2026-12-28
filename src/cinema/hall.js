@@ -177,7 +177,7 @@ function createHall(cinemaView) {
       } catch {}
       const credit = el(details, 'span');
       el(credit, 'span', 'activeViewing', cinemaView.activeDay ? formatDate(cinemaView.activeDay) + '  ' + viewingLabel(x, cinemaView.activeDay) : x.status);
-      if (cast) credit.append('   ·   主演  ' + String(cast).split('、').slice(0, 3).join('、'));
+      if (cast) credit.append((cinemaView.uiLanguage==='en'?'   ·   Cast  ':'   ·   主演  ') + String(cast).split('、').slice(0, 3).join('、'));
       let desc = x.review || x.doubanReview || x.summary;
       if (desc) el(info, 'div', 'summary', desc);
       let actions = el(info, 'div', 'actions');

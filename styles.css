@@ -8000,3 +8000,29 @@
   cursor:grabbing;
   user-select:none;
 }
+
+.ag .englishDate {position:relative;display:inline-grid;min-width:142px;}
+.ag .englishDate input.firstWatchDate {grid-area:1/1;opacity:0;cursor:pointer;z-index:1;width:100%;}
+.ag .englishDate .dateCaption {grid-area:1/1;align-self:center;padding:7px 12px;background:#10181b;border:1px solid #bca77933;border-radius:5px;color:#ded6c7;font:12px/1.4 Consolas,monospace;pointer-events:none;}
+.ag .englishDate:focus-within .dateCaption {outline:1px solid #d2b47e;}
+.ag .uploadFields label {display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.ag .uploadFields label input[type=file][hidden] {display:none;}
+.ag .chooseArtwork {padding:8px 12px;border:1px solid #d1b27a55;border-radius:6px;background:#d1b27a18;color:#e2cfab;}
+.ag .artworkFilename {font-size:12px;color:#b9b5aa;overflow-wrap:anywhere;max-width:100%;}
+
+.ag.ag dialog.stubEnglish .torn .watchSelect {
+  width:27ch;
+  min-width:25ch;
+  max-width:none;
+  flex:0 1 27ch;
+  box-sizing:border-box;
+}
+.ag.ag dialog.stubEnglish .torn {flex-wrap:wrap;gap:10px;}
+.ag.ag dialog.stubEnglish .torn .barcode {margin-left:auto;}
+@media(max-width:560px) {
+  .ag.ag dialog.stubEnglish .torn .barcode,
+  .ag.ag dialog.stubEnglish .torn .watchCount {display:none;}
+  .ag.ag dialog.stubEnglish .torn .watchSelect {
+    width:100%;min-width:0;max-width:100%;flex:1 1 27ch;
+  }
+}

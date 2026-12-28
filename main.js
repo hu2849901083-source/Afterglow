@@ -2561,6 +2561,7 @@ module.exports = { createDouban };
 },
 "ui/language": function(module, load) {
 const englishLabels = new Map([
+  ['冒险','Adventure'], ['二刷','Second watch'], ['三刷','Third watch'],
   ['屏','Screen'],['已选','Selected'],['初看','First watch'],['想看','Watchlist'],['看过','Watched'],['在看','Watching'],
   ["国产剧","Chinese TV"],
   ["美剧","US TV"],
@@ -3238,7 +3239,13 @@ function localizeLabel(value) {
   if (englishLabels.has(value)) return englishLabels.get(value);
   const trimmed = value.trim();
   if (englishLabels.has(trimmed)) return value.replace(trimmed,englishLabels.get(trimmed));
-  return value.replace(/^(\d+) 部 \/ 点击编辑( · 拖动排序)?$/, (_,n,drag) => n + ' films · Click to edit' + (drag ? ' · Drag to reorder' : ''))
+  const chineseWatches = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10};
+  const count = trimmed.match(/^([一二三四五六七八九十])刷$/);
+  if (count) return value.replace(trimmed,'Watch '+chineseWatches[count[1]]);
+  return value.replace(/^(冒险|美剧|科幻|剧情|犯罪|爱情|音乐|喜剧|动作|悬疑|惊悚|动画|奇幻)(?=\s|$)/,x=>englishLabels.get(x)||x)
+    .replace(/([\s·])(冒险|美剧|科幻|剧情|犯罪|爱情|音乐|喜剧|动作|悬疑|惊悚|动画|奇幻)(?=\s|$)/g,(_,gap,x)=>gap+(englishLabels.get(x)||x))
+    .replace(/^(\s*·\s*)主演(\s*)$/,'$1Cast$2')
+    .replace(/^(\d+) 部 \/ 点击编辑( · 拖动排序)?$/, (_,n,drag) => n + ' films · Click to edit' + (drag ? ' · Drag to reorder' : ''))
     .replace(/^(\d{4})年(\d+)月$/, '$1 / $2')
     .replace(/^(\d+)年$/, '$1')
     .replace(/^(\d+)月$/, '$1')
@@ -3587,7 +3594,7 @@ function printTicket(canvas, row, index, date, style, poster, crop, scaleFactor 
   const mono = 'Consolas, monospace';
   const title = row.title || (en ? 'Untitled' : '无题');
   const viewing = viewingLabel(row,date);
-  const meta = [en ? localizeLabel(viewing) : viewing, row.count, row.tags].filter(Boolean).join('  ·  ');
+  const meta = [en ? localizeLabel(viewing) : viewing, en ? localizeLabel(String(row.count || '')) : row.count, en ? localizeLabel(labels(row.tags)) : row.tags].filter(Boolean).join('  ·  ');
   const credits = row.director ? (en ? 'Director / Writer   ' : '导演 / 编剧   ') + labels(row.director) :
     row.cast ? (en ? 'Cast   ' : '主演   ') + labels(row.cast) : '';
   function rect(x, y, w, h, color) {
@@ -3986,6 +3993,7 @@ function createTickets(cinemaView) {
   function stub(row) {
     const d = cinemaView.dialog('观影票根');
     d.classList.add('stub');
+    if (cinemaView.uiLanguage==='en') d.classList.add('stubEnglish');
     const times = cinemaView.datesOf(row),
       index = String(cinemaView.rows.indexOf(row) + 1).padStart(3, '0');
     const face = el(d, 'div', 'face');
@@ -3994,10 +4002,10 @@ function createTickets(cinemaView) {
     const info = el(face, 'div', 'passinfo');
     el(info, 'small', '', 'AFTERGLOW    /    ' + index);
     el(info, 'h2', '', row.title).classList.add('agUserText');
-    el(info, 'div', 'passmeta', [times.length > 1 ? '看过 ' + times.length + ' 次' : row.status, row.count, row.tags].filter(Boolean).join('   ·   '));
+    el(info, 'div', 'passmeta', [times.length > 1 ? '看过 ' + times.length + ' 次' : row.status, cinemaView.uiText(String(row.count || '')), cinemaView.uiText(labels(row.tags))].filter(Boolean).join('   ·   '));
     if (row.stars) el(info, 'div', 'rating', '⭐️'.repeat(row.stars));
-    if (row.director) el(info, 'p', '', '导演 / 编剧   ' + labels(row.director));
-    if (row.cast) el(info, 'p', '', '主演   ' + labels(row.cast));
+    if (row.director) el(info, 'p', '', (cinemaView.uiLanguage==='en'?'Director / Writer   ':'导演 / 编剧   ') + labels(row.director));
+    if (row.cast) el(info, 'p', '', (cinemaView.uiLanguage==='en'?'Cast   ':'主演   ') + labels(row.cast));
     const torn = el(d, 'div', 'torn');
     let chosenDay = cinemaView.currentViewing(row);
     el(torn, 'b', '', times.length ? '观影日期' : '尚无观影日期');
@@ -4127,6 +4135,12 @@ function createEditor(cinemaView) {
       finish.max = today();
       finish.value = '';
       finish.setAttribute('aria-label', '补充观影日期');
+      if (cinemaView.uiLanguage==='en') {
+        const holder = el(watchLabel,'span','englishDate');
+        holder.append(finish);
+        const caption = el(holder,'span','dateCaption','YYYY-MM-DD');
+        finish.addEventListener('input',()=>{caption.textContent=finish.value || 'YYYY-MM-DD';});
+      }
       finish.oninput = () => {
         if (finish.value) progress.value = '看过';
       };
@@ -4315,12 +4329,18 @@ function createEditor(cinemaView) {
     for (let k of ['poster', 'wide']) {
       let l = el(files, 'label', '', k === 'poster' ? '上传海报' : '上传宽银幕剧照'),
         f = el(l, 'input');
+      f.hidden = true;
+      const choose = el(l,'button','chooseArtwork',cinemaView.uiLanguage==='en'?'Choose image':'选择图片');
+      choose.type = 'button';
+      choose.onclick = event => { event.preventDefault(); f.click(); };
+      const filename = el(l,'span','artworkFilename',cinemaView.uiLanguage==='en'?'No image selected':'未选择图片');
       f.type = 'file';
       f.accept = 'image/jpeg,image/png,image/webp';
       if (k === 'poster') pic.onclick = () => f.click();
       f.onchange = () => {
         let file = f.files[0];
         if (!file) return;
+        filename.textContent = file.name;
         if (!/^image\/(jpeg|webp|png)$/.test(file.type) || file.size > 8 * 1024 * 1024) {
           alert(cinemaView.uiText('请选择 8 MB 以内的 JPG、PNG 或 WebP 图片'));
           return;
@@ -6309,7 +6329,7 @@ function createHall(cinemaView) {
       } catch {}
       const credit = el(details, 'span');
       el(credit, 'span', 'activeViewing', cinemaView.activeDay ? formatDate(cinemaView.activeDay) + '  ' + viewingLabel(x, cinemaView.activeDay) : x.status);
-      if (cast) credit.append('   ·   主演  ' + String(cast).split('、').slice(0, 3).join('、'));
+      if (cast) credit.append((cinemaView.uiLanguage==='en'?'   ·   Cast  ':'   ·   主演  ') + String(cast).split('、').slice(0, 3).join('、'));
       let desc = x.review || x.doubanReview || x.summary;
       if (desc) el(info, 'div', 'summary', desc);
       let actions = el(info, 'div', 'actions');

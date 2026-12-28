@@ -6,7 +6,7 @@
 
 Afterglow brings a private screening room into Obsidian. Keep posters, dates, viewing notes and a little ticket for the films you want to remember.
 
-![Interstellar in the author's real Obsidian vault](theater.png)
+![Interstellar in the author's real Obsidian vault](theater-en.png)
 
 ## A film diary that feels like yours
 
@@ -19,7 +19,9 @@ Afterglow brings a private screening room into Obsidian. Keep posters, dates, vi
 - **Sound controls** with individual effect switches and replaceable samples.
 - **Chinese and English** interface options in plugin settings.
 
-![The real film library](library.png)
+![The real film library](library-en.png)
+
+![Douban preview and import](douban-en.png)
 
 ## Start with a story
 
@@ -27,11 +29,11 @@ A fresh installation opens an interactive demo and a welcome dialog. Browse firs
 
 The reel and card lists respond to wheel and drag speed, then slow down with inertia. Manual card reordering remains available. Reduced-motion preferences are respected.
 
-![Interstellar movie ticket](ticket.png)
+![Interstellar movie ticket](ticket-en.png)
 
-![Viewing calendar](calendar.png)
+![Viewing calendar](calendar-en.png)
 
-These are genuine desktop screenshots from the author's Obsidian vault, cropped to the plugin area. Film artwork belongs to its respective owners. The private collection shown here is separate from the plugin download.
+These English-interface screenshots were captured by the author in a real Obsidian vault. Film artwork belongs to its respective owners. The private collection shown here is separate from the plugin download.
 
 ## Install and update
 

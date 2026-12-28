@@ -60,6 +60,12 @@ function createEditor(cinemaView) {
       finish.max = today();
       finish.value = '';
       finish.setAttribute('aria-label', '补充观影日期');
+      if (cinemaView.uiLanguage==='en') {
+        const holder = el(watchLabel,'span','englishDate');
+        holder.append(finish);
+        const caption = el(holder,'span','dateCaption','YYYY-MM-DD');
+        finish.addEventListener('input',()=>{caption.textContent=finish.value || 'YYYY-MM-DD';});
+      }
       finish.oninput = () => {
         if (finish.value) progress.value = '看过';
       };
@@ -248,12 +254,18 @@ function createEditor(cinemaView) {
     for (let k of ['poster', 'wide']) {
       let l = el(files, 'label', '', k === 'poster' ? '上传海报' : '上传宽银幕剧照'),
         f = el(l, 'input');
+      f.hidden = true;
+      const choose = el(l,'button','chooseArtwork',cinemaView.uiLanguage==='en'?'Choose image':'选择图片');
+      choose.type = 'button';
+      choose.onclick = event => { event.preventDefault(); f.click(); };
+      const filename = el(l,'span','artworkFilename',cinemaView.uiLanguage==='en'?'No image selected':'未选择图片');
       f.type = 'file';
       f.accept = 'image/jpeg,image/png,image/webp';
       if (k === 'poster') pic.onclick = () => f.click();
       f.onchange = () => {
         let file = f.files[0];
         if (!file) return;
+        filename.textContent = file.name;
         if (!/^image\/(jpeg|webp|png)$/.test(file.type) || file.size > 8 * 1024 * 1024) {
           alert(cinemaView.uiText('请选择 8 MB 以内的 JPG、PNG 或 WebP 图片'));
           return;

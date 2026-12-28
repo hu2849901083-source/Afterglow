@@ -1,1 +1,12 @@
-{"name":"afterglow-cinema","version":"2.1.18","private":true,"scripts":{"build":"node build.cjs","test":"node check.cjs"},"engines":{"node":">=18"}}
+{
+  "name": "afterglow-cinema",
+  "version": "2.1.20",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node check.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

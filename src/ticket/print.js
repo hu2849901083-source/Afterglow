@@ -14,7 +14,7 @@ function printTicket(canvas, row, index, date, style, poster, crop, scaleFactor 
   const mono = 'Consolas, monospace';
   const title = row.title || (en ? 'Untitled' : '无题');
   const viewing = viewingLabel(row,date);
-  const meta = [en ? localizeLabel(viewing) : viewing, row.count, row.tags].filter(Boolean).join('  ·  ');
+  const meta = [en ? localizeLabel(viewing) : viewing, en ? localizeLabel(String(row.count || '')) : row.count, en ? localizeLabel(labels(row.tags)) : row.tags].filter(Boolean).join('  ·  ');
   const credits = row.director ? (en ? 'Director / Writer   ' : '导演 / 编剧   ') + labels(row.director) :
     row.cast ? (en ? 'Cast   ' : '主演   ') + labels(row.cast) : '';
   function rect(x, y, w, h, color) {

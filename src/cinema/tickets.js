@@ -176,6 +176,7 @@ function createTickets(cinemaView) {
   function stub(row) {
     const d = cinemaView.dialog('观影票根');
     d.classList.add('stub');
+    if (cinemaView.uiLanguage==='en') d.classList.add('stubEnglish');
     const times = cinemaView.datesOf(row),
       index = String(cinemaView.rows.indexOf(row) + 1).padStart(3, '0');
     const face = el(d, 'div', 'face');
@@ -184,10 +185,10 @@ function createTickets(cinemaView) {
     const info = el(face, 'div', 'passinfo');
     el(info, 'small', '', 'AFTERGLOW    /    ' + index);
     el(info, 'h2', '', row.title).classList.add('agUserText');
-    el(info, 'div', 'passmeta', [times.length > 1 ? '看过 ' + times.length + ' 次' : row.status, row.count, row.tags].filter(Boolean).join('   ·   '));
+    el(info, 'div', 'passmeta', [times.length > 1 ? '看过 ' + times.length + ' 次' : row.status, cinemaView.uiText(String(row.count || '')), cinemaView.uiText(labels(row.tags))].filter(Boolean).join('   ·   '));
     if (row.stars) el(info, 'div', 'rating', '⭐️'.repeat(row.stars));
-    if (row.director) el(info, 'p', '', '导演 / 编剧   ' + labels(row.director));
-    if (row.cast) el(info, 'p', '', '主演   ' + labels(row.cast));
+    if (row.director) el(info, 'p', '', (cinemaView.uiLanguage==='en'?'Director / Writer   ':'导演 / 编剧   ') + labels(row.director));
+    if (row.cast) el(info, 'p', '', (cinemaView.uiLanguage==='en'?'Cast   ':'主演   ') + labels(row.cast));
     const torn = el(d, 'div', 'torn');
     let chosenDay = cinemaView.currentViewing(row);
     el(torn, 'b', '', times.length ? '观影日期' : '尚无观影日期');
